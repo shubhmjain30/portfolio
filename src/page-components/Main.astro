@@ -1,13 +1,32 @@
 ---
-import { Icon, Section } from "@components";
+import { AnimatedText, Icon, Section } from "@components";
 import { about, experience, link, technology } from "@constants";
+
+const words = [
+	"Developer",
+	"Thinker",
+	"Curious",
+	"Dreamer",
+	"Gamer",
+	"Explorer",
+	"Minimalist",
+	"Potterhead",
+	"Engineer",
+	"Creator",
+	"Tech Enthusiast",
+	"Learner",
+	"Problem Solver",
+	"Team Player",
+	"Adaptable",
+];
 ---
 
 <!-- MARK: Main -->
 <Section id="main-section">
 	<div id="intro">
 		<h1 class="font-medium">Shubham Jain</h1>
-		<h1>Developer</h1>
+
+		<AnimatedText words={words} />
 	</div>
 </Section>
 

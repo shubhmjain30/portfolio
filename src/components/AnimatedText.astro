@@ -1,0 +1,106 @@
+---
+interface Props {
+	words: string[];
+	className?: string;
+}
+
+const { words, className } = Astro.props;
+---
+
+<span
+	class={`inline-block relative min-w-[150px] text-left ${className || ""}`}
+	data-words={JSON.stringify(words)}
+	data-animated-text
+>
+	<span class="typewriter-text"></span><span
+		class="typewriter-cursor animate-pulse">|</span
+	>
+</span>
+
+<script>
+	class AnimatedText {
+		private element: HTMLElement;
+		private textElement: HTMLElement;
+		private words: string[];
+		private currentIndex: number = 0;
+		private timeoutId: number | null = null;
+		private isTyping: boolean = false;
+
+		constructor(element: HTMLElement) {
+			this.element = element;
+			this.textElement = element.querySelector(
+				".typewriter-text"
+			) as HTMLElement;
+			this.words = JSON.parse(element.dataset.words || "[]");
+
+			if (this.words.length > 0) {
+				this.startAnimation();
+			}
+		}
+
+		private startAnimation() {
+			// Start with the first word
+			this.typeWord(this.words[0]);
+		}
+
+		private typeWord(word: string, charIndex: number = 0) {
+			this.isTyping = true;
+
+			if (charIndex < word.length) {
+				// Type next character
+				this.textElement.textContent = word.substring(0, charIndex + 1);
+				this.timeoutId = window.setTimeout(() => {
+					this.typeWord(word, charIndex + 1);
+				}, 100); // Typing speed
+			} else {
+				// Word complete, wait then start erasing
+				this.isTyping = false;
+				this.timeoutId = window.setTimeout(() => {
+					this.eraseWord();
+				}, 2000); // Pause before erasing
+			}
+		}
+
+		private eraseWord() {
+			const currentText = this.textElement.textContent || "";
+
+			if (currentText.length > 0) {
+				// Erase character
+				this.textElement.textContent = currentText.substring(
+					0,
+					currentText.length - 1
+				);
+				this.timeoutId = window.setTimeout(() => {
+					this.eraseWord();
+				}, 50); // Erasing speed (faster than typing)
+			} else {
+				// Word fully erased, move to next word
+				this.currentIndex = (this.currentIndex + 1) % this.words.length;
+				this.timeoutId = window.setTimeout(() => {
+					this.typeWord(this.words[this.currentIndex]);
+				}, 500); // Pause before typing next word
+			}
+		}
+
+		public destroy() {
+			if (this.timeoutId) {
+				clearTimeout(this.timeoutId);
+			}
+		}
+	}
+
+	// Initialize all animated text elements
+	document.addEventListener("DOMContentLoaded", () => {
+		const animatedTexts = document.querySelectorAll("[data-animated-text]");
+		const instances: AnimatedText[] = [];
+
+		animatedTexts.forEach((element) => {
+			instances.push(new AnimatedText(element as HTMLElement));
+		});
+
+		// Cleanup on page unload
+		window.addEventListener("beforeunload", () => {
+			instances.forEach((instance) => instance.destroy());
+		});
+	});
+</script>
