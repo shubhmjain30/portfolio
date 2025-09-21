@@ -1,6 +1,6 @@
 ---
 import { experience, technology } from "@constants";
-import { Heading, Icon } from ".";
+import { Icon, Title } from ".";
 ---
 
 <!-- MARK: Main Section -->
@@ -17,7 +17,7 @@ import { Heading, Icon } from ".";
 
 <!-- MARK: Experience Section -->
 <section id="experience-section" class="">
-    <Heading title="work" />
+    <Title title="work" />
         {experience.map(({company, role, year}) => (
         <div class="work-item">
             <div class="work-header">
@@ -37,12 +37,12 @@ import { Heading, Icon } from ".";
 </section>
 
 <!-- MARK: Technology Section -->
-<section id="technology-section" class="">
-    <Heading title="tech stack" />
+<section id="technology-section" class="flex flex-col gap-y-4">
+    <Title title="tech stack" />
     <div class="grid grid-cols-3 md:grid-cols-5 gap-6">
         {technology.map(({name, icon}) => (
-            <div class="flex flex-col items-center" aria-label={name}>
-                <div class="w-16 h-16 flex items-center justify-center border rounded-xl mb-3">
+            <div class="flex flex-col items-center gap-2" aria-label={name}>
+                <div class="w-15 h-15 flex items-center justify-center border rounded-lg p-4">
                     <Icon
                         icon={icon}
                     />

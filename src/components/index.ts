@@ -1,6 +1,6 @@
 import Footer from "./Footer.astro";
-import Heading from "./Heading.astro";
 import Icon from "./Icon.astro";
 import Main from "./Main.astro";
+import Title from "./Title.astro";
 
-export { Footer, Heading, Icon, Main };
+export { Footer, Icon, Main, Title };
