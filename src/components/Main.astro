@@ -4,14 +4,21 @@ import { Icon, Title } from ".";
 ---
 
 <!-- MARK: Main Section -->
-<section id="main-section" class="">
-    <div class="intro">
-        <h1>Shubham Jain</h1>
-        <h1>Developer</h1>
+<section id="main-section" class="flex flex-col gap-8">
+    <div id="intro" class="">
+        <h1 class="font-medium">Shubham Jain</h1>
+        <h1 class="">Developer</h1>
     </div>
 
-    <div class="about">
-        <p>I'm an indie developer passionate about user interfaces and generative AI. Exploring design and crafting thoughtful interactions. Obsessed with the small details, while mastering the web one step at a time. Mainly working in the JavaScript ecosystem, I’m a dedicated problem-solver who thrives on learning and building.</p>
+    <div id="about" class="flex flex-col gap-4">
+       <p class="font-medium">At the intersection of design and code, I craft human-centered products.</p> 
+       <p>I’m a developer passionate about creating thoughtful user experiences and building scalable digital platforms. With a sharp focus on detail and design, I enjoy turning ideas into intuitive, high-performing interfaces.</p>
+
+       <p>My journey has taken me from early college projects to SaaS platforms and financial services applications, to mentoring teams and exploring the potential of generative AI. I believe in solving problems with creativity and precision—where simplicity meets functionality.</p>
+
+       <p>Curiosity fuels my work. Whether it’s experimenting with design systems, optimizing performance, or adopting AI-driven workflows, I thrive on learning and creating solutions that endure.</p>
+
+       <p>Outside of code, I enjoy music, design, and exploration—finding inspiration in the little details that make experiences meaningful.</p>
     </div>
 </section>
 
@@ -39,10 +46,10 @@ import { Icon, Title } from ".";
 <!-- MARK: Technology Section -->
 <section id="technology-section" class="flex flex-col gap-y-4">
     <Title title="tech stack" />
-    <div class="grid grid-cols-3 md:grid-cols-5 gap-6">
+    <div class="grid gap-6" style="grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));">
         {technology.map(({name, icon}) => (
             <div class="flex flex-col items-center gap-2" aria-label={name}>
-                <div class="w-15 h-15 flex items-center justify-center border rounded-lg p-4">
+                <div class="w-14 h-14 flex items-center justify-center border rounded-lg p-4">
                     <Icon
                         icon={icon}
                     />
