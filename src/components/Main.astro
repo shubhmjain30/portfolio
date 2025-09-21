@@ -39,12 +39,15 @@ import { Heading, Icon } from ".";
 <!-- MARK: Technology Section -->
 <section id="technology-section" class="">
     <Heading title="tech stack" />
-    <div class="flex flex-row  justify-center gap-6 mt-6">
+    <div class="grid grid-cols-3 md:grid-cols-5 gap-6">
         {technology.map(({name, icon}) => (
             <div class="flex flex-col items-center" aria-label={name}>
+                <div class="w-16 h-16 flex items-center justify-center border rounded-xl mb-3">
                     <Icon
                         icon={icon}
                     />
+                </div>
+                <span class="text-sm text-center select-none">{name}</span>
             </div>
         ))}
     </div>
