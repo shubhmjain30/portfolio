@@ -16,7 +16,7 @@ const link: Link[] = [
 		icon: "devicon-linkedin-plain",
 	},
 	{
-		name: "Say Hello",
+		name: "Say hello",
 		url: "mailto:shubhmj.dev@gmail.com",
 		icon: "email",
 	},

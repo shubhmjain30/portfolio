@@ -9,4 +9,5 @@ main {
 	max-width: 576px;
 	margin: 0 auto;
 	padding: 20px;
+	user-select: none;
 }
