@@ -14,7 +14,7 @@ export default defineConfig({
 		resolve: {
 			alias: {
 				"@components": path.resolve(__dirname, "src/components"),
-				"@constant": path.resolve(__dirname, "src/constant"),
+				"@constants": path.resolve(__dirname, "src/constants"),
 				"@layouts": path.resolve(__dirname, "src/layouts"),
 			},
 		},

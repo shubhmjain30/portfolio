@@ -1,28 +1,53 @@
-<section class="intro-section">
+---
+import { experience, technology } from "@constants";
+import { Heading, Icon } from ".";
+---
+
+<!-- MARK: Main Section -->
+<section class="main-section">
     <div class="intro">
-        <h1>Hi, I’m Shubham.</h1>
-        <h1>A software engineer.</h1>
-        <p>Mainly working in the JavaScript ecosystem, I’m a dedicated problem-solver who thrives on learning and
-            building.</p>
+        <h1>Shubham Jain</h1>
+        <h1>Developer</h1>
     </div>
 
-    <div class="link">
-        <!-- Link of github, linkedIn, gmail -->
-        <a href="https://github.com/shubhmjain30" target="_blank">GitHub</a>
-        <a href="https://www.linkedin.com/in/shubhmjain" target="_blank">LinkedIn</a>
-        <a href="mailto:shubhmj.dev@gmail.com">Email</a>
+    <div class="about">
+        <p>I'm an indie developer passionate about user interfaces and generative AI. Exploring design and crafting thoughtful interactions. Obsessed with the small details, while mastering the web one step at a time. Mainly working in the JavaScript ecosystem, I’m a dedicated problem-solver who thrives on learning and building.</p>
     </div>
 </section>
 
-<section class="additional-info">
-    <!-- Add any additional information or links here like, github contribution graph, location, tech-stack, experience -->
-
+<!-- MARK: Experience Section -->
+<section class="experience-section">
+    <Heading title="work" />
+        {experience.map(({company, role, year}) => (
+        <div class="work-item">
+            <div class="work-header">
+                <div class="work-left">
+                    <h4 class="company-name">{company}</h4>
+                </div>
+                <div class="work-right">
+                    <span class="work-year">{year}</span>
+                </div>
+            </div>
+            <div class="work-details">
+                <p class="role">{role}</p>
+            </div>
+        </div>
+        ))}
+    </div>
 </section>
 
-<section class="projects">
-    <!-- Showcase some of your projects here -->
-</section>
 
-<section class="blog">
-    <!-- Link to your blog or articles if any -->
+<!-- MARK: Technology Section -->
+<section class="technology-section">
+    <Heading title="tech stack" />
+    <div class="technology-list">
+        {technology.map(({name, icon}) => (
+            <div class="technology-item">
+                <Icon
+                    name={name}
+                    icon={icon}
+                />
+            </div>
+        ))}
+    </div>
 </section>

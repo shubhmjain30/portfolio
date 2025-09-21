@@ -4,11 +4,8 @@
 		"baseUrl": ".",
 		"paths": {
 			"@components": ["src/components"],
-			"@components/*": ["src/components/*"],
-			"@constant": ["src/constant"],
-			"@constant/*": ["src/constant/*"],
-			"@layouts": ["src/layouts"],
-			"@layouts/*": ["src/layouts/*"]
+			"@constants": ["src/constants"],
+			"@layouts": ["src/layouts"]
 		}
 	},
 	"include": [".astro/types.d.ts", "**/*"],
