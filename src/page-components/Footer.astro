@@ -1,13 +1,20 @@
-<footer class="footer">
-	<div class="container">
-		<p>&copy; {new Date().getFullYear()} Your Name. All rights reserved.</p>
-		<div class="link">
-			<!-- Link of github, linkedIn, gmail -->
-			<a href="https://github.com/shubhmjain30" target="_blank">GitHub</a>
-			<a href="https://www.linkedin.com/in/shubhmjain" target="_blank"
-				>LinkedIn</a
-			>
-			<a href="mailto:shubhmj.dev@gmail.com">Email</a>
-		</div>
+---
+import { link } from "@constants";
+---
+
+<footer id="footer" class="flex items-start">
+	<div class="flex gap-x-4">
+		{
+			link.map(({ name, url }) => (
+				<a
+					href={url}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="text-gray-400"
+				>
+					{name}
+				</a>
+			))
+		}
 	</div>
 </footer>

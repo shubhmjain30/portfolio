@@ -72,10 +72,6 @@ const technology: Technology[] = [
 		icon: "devicon-git-plain",
 	},
 	{
-		name: "GitHub",
-		icon: "devicon-github-original",
-	},
-	{
 		name: "Docker",
 		icon: "devicon-docker-plain",
 	},
