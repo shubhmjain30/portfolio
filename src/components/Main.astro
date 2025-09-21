@@ -23,22 +23,23 @@ import { Icon, Title } from ".";
 </section>
 
 <!-- MARK: Experience Section -->
-<section id="experience-section" class="">
+<section id="experience-section" class="flex flex-col gap-y-4">
     <Title title="work" />
+    <div class="flex flex-col gap-y-4">
         {experience.map(({company, role, year}) => (
-        <div class="work-item">
-            <div class="work-header">
-                <div class="work-left">
-                    <h4 class="company-name">{company}</h4>
+            <div class="flex justify-between items-start">
+                <div class="flex flex-col">
+                    <div class="font-medium text-white">
+                        {role}
+                    </div>
+                    <div class="text-gray-400">
+                        {company}
+                    </div>
                 </div>
-                <div class="work-right">
-                    <span class="work-year">{year}</span>
+                <div class="text-gray-400 text-right">
+                    {year}
                 </div>
             </div>
-            <div class="work-details">
-                <p class="role">{role}</p>
-            </div>
-        </div>
         ))}
     </div>
 </section>
