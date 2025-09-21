@@ -1,13 +1,13 @@
 ---
 import { Icon, Section } from "@components";
-import { about, experience, technology } from "@constants";
+import { about, experience, link, technology } from "@constants";
 ---
 
 <!-- MARK: Main -->
 <Section id="main-section">
-	<div id="intro" class="">
+	<div id="intro">
 		<h1 class="font-medium">Shubham Jain</h1>
-		<h1 class="">Developer</h1>
+		<h1>Developer</h1>
 	</div>
 </Section>
 
@@ -47,5 +47,30 @@ import { about, experience, technology } from "@constants";
 				</div>
 			))
 		}
+	</div>
+</Section>
+
+<!-- MARK: Colophon -->
+<Section id="colophon-section" title="colophon">
+	<div class="flex flex-col items-start sm:flex-row justify-between gap-4">
+		<p class="max-w-sm">
+			Designed and written with care. Inspired by simplicity, crafted for
+			clarity.
+		</p>
+
+		<div class="flex flex-col flex-nowrap gap-2">
+			{
+				link.map(({ name, url }) => (
+					<a
+						href={url}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="text-nowrap"
+					>
+						{name} &#8599;
+					</a>
+				))
+			}
+		</div>
 	</div>
 </Section>

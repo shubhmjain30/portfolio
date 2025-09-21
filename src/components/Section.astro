@@ -4,13 +4,12 @@ import { Title } from ".";
 export interface Props {
 	id: string;
 	title?: string;
-	class?: string;
 }
 
-const { id, title, class: className = "gap-y-4" } = Astro.props;
+const { id, title } = Astro.props;
 ---
 
-<section id={id} class={`flex flex-col ${className}`}>
+<section id={id} class="flex flex-col gap-y-4" aria-labelledby={id + "-title"}>
 	{title && <Title title={title} />}
 	<slot />
 </section>
