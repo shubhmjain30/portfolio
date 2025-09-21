@@ -5,7 +5,8 @@
 		"paths": {
 			"@components": ["src/components"],
 			"@constants": ["src/constants"],
-			"@layouts": ["src/layouts"]
+			"@layouts": ["src/layouts"],
+			"@page-components": ["src/page-components"]
 		}
 	},
 	"include": [".astro/types.d.ts", "**/*"],

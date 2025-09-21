@@ -1,3 +1,1 @@
-import Layout from "./Layout.astro";
-
-export { Layout };
+export { default as Layout } from "./Layout.astro";

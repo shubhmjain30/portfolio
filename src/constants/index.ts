@@ -1,7 +1,5 @@
-import { about } from "./about";
-import certificate from "./certificate";
-import education from "./education";
-import experience from "./experience";
-import technology from "./technology";
-
-export { about, certificate, education, experience, technology };
+export { default as about } from "./about";
+export { default as certificate } from "./certificate";
+export { default as education } from "./education";
+export { default as experience } from "./experience";
+export { default as technology } from "./technology";

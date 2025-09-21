@@ -1,9 +1,9 @@
-export interface AboutItem {
+type AboutItem = {
 	text: string;
 	className?: string;
-}
+};
 
-export const about: AboutItem[] = [
+const about: AboutItem[] = [
 	{
 		text: "At the intersection of design and code, I craft human-centered products.",
 		className: "font-medium",
@@ -21,3 +21,5 @@ export const about: AboutItem[] = [
 		text: "Outside of code, I enjoy music, design, and exploration—finding inspiration in the little details that make experiences meaningful.",
 	},
 ];
+
+export default about;
