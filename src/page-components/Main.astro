@@ -3,7 +3,7 @@ import { Icon, Section } from "@components";
 import { about, experience, technology } from "@constants";
 ---
 
-<!-- MARK: Main Section -->
+<!-- MARK: Main -->
 <Section id="main-section">
 	<div id="intro" class="">
 		<h1 class="font-medium">Shubham Jain</h1>
@@ -11,12 +11,12 @@ import { about, experience, technology } from "@constants";
 	</div>
 </Section>
 
-<!-- MARK: About Section -->
+<!-- MARK: About -->
 <Section id="about-section">
 	{about.map(({ text, className }) => <p class={className || ""}>{text}</p>)}
 </Section>
 
-<!-- MARK: Experience Section -->
+<!-- MARK: Experience -->
 <Section id="experience-section" title="work">
 	{
 		experience.map(({ company, role, year }) => (
@@ -31,7 +31,7 @@ import { about, experience, technology } from "@constants";
 	}
 </Section>
 
-<!-- MARK: Technology Section -->
+<!-- MARK: Technology -->
 <Section id="technology-section" title="tech stack">
 	<div
 		class="grid gap-6"
