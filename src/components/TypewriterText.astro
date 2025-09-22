@@ -17,90 +17,134 @@ const { words, className } = Astro.props;
 	>
 </span>
 
-<script>
-	class AnimatedText {
-		private element: HTMLElement;
-		private textElement: HTMLElement;
-		private words: string[];
-		private currentIndex: number = 0;
-		private timeoutId: number | null = null;
-		private isTyping: boolean = false;
+<script is:inline>
+	// Defer script execution to improve LCP
+	(function () {
+		// Use requestIdleCallback or fallback to setTimeout for better performance
+		const scheduleWork =
+			window.requestIdleCallback || ((cb) => setTimeout(cb, 1));
 
-		constructor(element: HTMLElement) {
-			this.element = element;
-			this.textElement = element.querySelector(
-				".typewriter-text"
-			) as HTMLElement;
-			this.words = JSON.parse(element.dataset.words || "[]");
-
-			if (this.words.length > 0) {
-				this.startAnimation();
-			}
-		}
-
-		private startAnimation() {
-			// Start with the first word
-			this.typeWord(this.words[0]);
-		}
-
-		private typeWord(word: string, charIndex: number = 0) {
-			this.isTyping = true;
-
-			if (charIndex < word.length) {
-				// Type next character
-				this.textElement.textContent = word.substring(0, charIndex + 1);
-				this.timeoutId = window.setTimeout(() => {
-					this.typeWord(word, charIndex + 1);
-				}, 100); // Typing speed
-			} else {
-				// Word complete, wait then start erasing
+		class AnimatedText {
+			constructor(element) {
+				this.element = element;
+				this.textElement = element.querySelector(".typewriter-text");
+				this.words = JSON.parse(element.dataset.words || "[]");
+				this.currentIndex = 0;
+				this.timeoutId = null;
 				this.isTyping = false;
-				this.timeoutId = window.setTimeout(() => {
-					this.eraseWord();
-				}, 2000); // Pause before erasing
+				this.isVisible = false;
+				this.observer = null;
+
+				// Show first word immediately to prevent layout shift
+				if (this.words.length > 0) {
+					this.textElement.textContent = this.words[0];
+				}
+
+				this.setupIntersectionObserver();
 			}
-		}
 
-		private eraseWord() {
-			const currentText = this.textElement.textContent || "";
-
-			if (currentText.length > 0) {
-				// Erase character
-				this.textElement.textContent = currentText.substring(
-					0,
-					currentText.length - 1
+			setupIntersectionObserver() {
+				// Only start animation when element is visible
+				this.observer = new IntersectionObserver(
+					(entries) => {
+						entries.forEach((entry) => {
+							if (entry.isIntersecting && !this.isVisible) {
+								this.isVisible = true;
+								// Small delay to ensure smooth transition
+								scheduleWork(() => this.startAnimation());
+							}
+						});
+					},
+					{
+						rootMargin: "50px 0px",
+						threshold: 0.1,
+					}
 				);
-				this.timeoutId = window.setTimeout(() => {
-					this.eraseWord();
-				}, 50); // Erasing speed (faster than typing)
-			} else {
-				// Word fully erased, move to next word
-				this.currentIndex = (this.currentIndex + 1) % this.words.length;
-				this.timeoutId = window.setTimeout(() => {
-					this.typeWord(this.words[this.currentIndex]);
-				}, 500); // Pause before typing next word
+
+				this.observer.observe(this.element);
+			}
+
+			startAnimation() {
+				if (this.words.length > 0) {
+					// Clear the initial text and start typing animation
+					this.textElement.textContent = "";
+					this.typeWord(this.words[0]);
+				}
+			}
+
+			typeWord(word, charIndex = 0) {
+				this.isTyping = true;
+
+				if (charIndex < word.length) {
+					this.textElement.textContent = word.substring(
+						0,
+						charIndex + 1
+					);
+					this.timeoutId = setTimeout(() => {
+						this.typeWord(word, charIndex + 1);
+					}, 100);
+				} else {
+					this.isTyping = false;
+					this.timeoutId = setTimeout(() => {
+						this.eraseWord();
+					}, 2000);
+				}
+			}
+
+			eraseWord() {
+				const currentText = this.textElement.textContent || "";
+
+				if (currentText.length > 0) {
+					this.textElement.textContent = currentText.substring(
+						0,
+						currentText.length - 1
+					);
+					this.timeoutId = setTimeout(() => {
+						this.eraseWord();
+					}, 50);
+				} else {
+					this.currentIndex =
+						(this.currentIndex + 1) % this.words.length;
+					this.timeoutId = setTimeout(() => {
+						this.typeWord(this.words[this.currentIndex]);
+					}, 500);
+				}
+			}
+
+			destroy() {
+				if (this.timeoutId) {
+					clearTimeout(this.timeoutId);
+				}
+				if (this.observer) {
+					this.observer.disconnect();
+				}
 			}
 		}
 
-		public destroy() {
-			if (this.timeoutId) {
-				clearTimeout(this.timeoutId);
-			}
+		// Initialize when page is fully loaded and idle
+		function initializeAnimatedText() {
+			const animatedTexts = document.querySelectorAll(
+				"[data-animated-text]"
+			);
+			const instances = [];
+
+			animatedTexts.forEach((element) => {
+				instances.push(new AnimatedText(element));
+			});
+
+			// Cleanup on page unload
+			window.addEventListener("beforeunload", () => {
+				instances.forEach((instance) => instance.destroy());
+			});
 		}
-	}
 
-	// Initialize all animated text elements
-	document.addEventListener("DOMContentLoaded", () => {
-		const animatedTexts = document.querySelectorAll("[data-animated-text]");
-		const instances: AnimatedText[] = [];
-
-		animatedTexts.forEach((element) => {
-			instances.push(new AnimatedText(element as HTMLElement));
-		});
-
-		// Cleanup on page unload
-		window.addEventListener("beforeunload", () => {
-			instances.forEach((instance) => instance.destroy());
-		});
-	});
+		// Wait for page load and then schedule initialization during idle time
+		if (document.readyState === "complete") {
+			scheduleWork(initializeAnimatedText);
+		} else {
+			window.addEventListener("load", () => {
+				scheduleWork(initializeAnimatedText);
+			});
+		}
+	})();
 </script>
