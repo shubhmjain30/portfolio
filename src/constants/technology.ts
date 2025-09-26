@@ -15,7 +15,7 @@ const technology: Technology[] = [
 	},
 	{
 		name: "Astro",
-		icon: "astro-plain",
+		icon: "astro-original",
 	},
 	{
 		name: "TypeScript",
