@@ -1,16 +1,41 @@
 ---
 import "../styles/global.css";
 
-// Title prop for the page title
-const { title } = Astro.props;
+// Props for page metadata
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const {
+	title,
+	description = "Shubham Jain - Software Developer passionate about creating thoughtful user experiences and building scalable digital platforms. Specializing in React, Node.js, and modern web technologies.",
+} = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
+		<meta name="author" content="Shubham Jain" />
+		<meta
+			name="keywords"
+			content="Shubham Jain, Software Developer, React, Node.js, TypeScript, Full Stack Developer, Web Development, Portfolio"
+		/>
+
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+
+		<!-- Twitter -->
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+
 		<title>{title}</title>
 	</head>
 
