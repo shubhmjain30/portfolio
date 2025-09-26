@@ -30,7 +30,7 @@ const technology: Technology[] = [
 		icon: "redux-original",
 	},
 	{
-		name: "Tailwind",
+		name: "Tailwind CSS",
 		icon: "tailwindcss-original",
 	},
 	{
@@ -44,10 +44,6 @@ const technology: Technology[] = [
 	{
 		name: "Chakra UI",
 		icon: "chakraui-plain",
-	},
-	{
-		name: "Zustand",
-		icon: "zustand-plain",
 	},
 	// Backend Technologies
 	{
@@ -87,26 +83,10 @@ const technology: Technology[] = [
 		name: "Docker",
 		icon: "docker-plain",
 	},
-	{
-		name: "Linux",
-		icon: "linux-plain",
-	},
-	{
-		name: "GitHub",
-		icon: "github-original",
-	},
-	{
-		name: "Vercel",
-		icon: "vercel-original",
-	},
 	// Testing & Tools
 	{
 		name: "Jest",
 		icon: "jest-plain",
-	},
-	{
-		name: "Postman",
-		icon: "postman-plain",
 	},
 	// Mobile & Documentation
 	{
