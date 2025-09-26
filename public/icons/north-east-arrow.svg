@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="North east arrow">
+  <title>North east arrow</title>
+  <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+    <!-- diagonal shaft -->
+    <path d="M6 18 L18 6" />
+    <!-- arrowhead -->
+    <path d="M12 6 L18 6 L18 12" />
+  </g>
+</svg>
