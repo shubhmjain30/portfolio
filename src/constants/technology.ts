@@ -15,7 +15,7 @@ const technology: Technology[] = [
 	},
 	{
 		name: "Astro",
-		icon: "astro-original",
+		icon: "astro-plain",
 	},
 	{
 		name: "TypeScript",
@@ -26,7 +26,7 @@ const technology: Technology[] = [
 		icon: "javascript-plain",
 	},
 	{
-		name: "Redux Toolkit",
+		name: "Redux",
 		icon: "redux-original",
 	},
 	{
