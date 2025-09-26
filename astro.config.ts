@@ -8,6 +8,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export default defineConfig({
+	compressHTML: true,
+	build: {
+		inlineStylesheets: "auto",
+	},
 	vite: {
 		plugins: [tailwindcss()],
 		resolve: {
@@ -19,6 +23,15 @@ export default defineConfig({
 					__dirname,
 					"src/page-components"
 				),
+			},
+		},
+		build: {
+			minify: "esbuild",
+			cssMinify: true,
+			rollupOptions: {
+				output: {
+					manualChunks: undefined,
+				},
 			},
 		},
 	},
