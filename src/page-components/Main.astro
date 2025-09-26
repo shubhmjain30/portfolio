@@ -1,5 +1,5 @@
 ---
-import { Icon, Section, TypewriterText } from "@components";
+import { Icon, Section, ThemeSwitch, TypewriterText } from "@components";
 import { about, experience, link, technology } from "@constants";
 
 const words = [
@@ -67,10 +67,13 @@ const words = [
 <!-- MARK: Colophon -->
 <Section id="colophon-section" title="colophon">
 	<div class="flex flex-col items-start sm:flex-row justify-between gap-4">
-		<p class="max-w-sm">
-			Designed and written with care. Inspired by simplicity, crafted for
-			clarity.
-		</p>
+		<div class="flex flex-col gap-3">
+			<p class="max-w-sm">
+				Designed and written with care. Inspired by simplicity, crafted
+				for clarity.
+			</p>
+			<ThemeSwitch />
+		</div>
 
 		<div class="flex flex-col flex-nowrap gap-2">
 			{

@@ -1,0 +1,36 @@
+---
+
+---
+
+<button id="theme-switch" aria-label="Toggle theme">
+	<!-- Design this however you want! -->
+	<span>Theme Switch</span>
+</button>
+
+<script>
+	import { createThemeToggle } from "../utils/theme";
+
+	function initThemeSwitch() {
+		const switchButton = document.getElementById("theme-switch");
+		const { initTheme, toggleTheme } = createThemeToggle();
+
+		// Initialize theme
+		initTheme();
+
+		function handleToggle() {
+			toggleTheme();
+		}
+
+		switchButton?.addEventListener("click", handleToggle);
+	}
+
+	// Initialize when DOM is loaded
+	if (document.readyState === "loading") {
+		document.addEventListener("DOMContentLoaded", initThemeSwitch);
+	} else {
+		initThemeSwitch();
+	}
+
+	// Re-initialize on navigation (for SPA-like behavior)
+	document.addEventListener("astro:page-load", initThemeSwitch);
+</script>
