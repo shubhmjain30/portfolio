@@ -1,5 +1,30 @@
 ---
 const { icon } = Astro.props;
+
+// Handle special icons that don't have SVG files
+const getIconPath = (iconName: string) => {
+	if (iconName === "email") {
+		return null;
+	}
+
+	// Remove 'devicon-' prefix and get the SVG file name
+	const svgName = iconName + ".svg";
+	return `/icons/${svgName}`;
+};
+
+const iconPath = getIconPath(icon);
 ---
 
-<i class={`${icon} text-xl text-white`}></i>
+{
+	iconPath ?
+		<img
+			src={iconPath}
+			alt={icon}
+			class="w-6 h-6 filter brightness-0 invert"
+		/>
+	: icon === "email" ?
+		<svg class="w-6 h-6 text-white fill-current" viewBox="0 0 24 24">
+			<path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.89 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+		</svg>
+	:	<div class="w-6 h-6 bg-gray-400" />
+}

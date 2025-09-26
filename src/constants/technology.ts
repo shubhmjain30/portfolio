@@ -7,78 +7,78 @@ const technology: Technology[] = [
 	// Frontend Technologies
 	{
 		name: "React.js",
-		icon: "devicon-react-original",
+		icon: "react-original",
 	},
 	{
 		name: "Next.js",
-		icon: "devicon-nextjs-plain",
+		icon: "nextjs-plain",
 	},
 	{
 		name: "Astro",
-		icon: "devicon-astro-plain",
+		icon: "astro-plain",
 	},
 	{
 		name: "TypeScript",
-		icon: "devicon-typescript-plain",
+		icon: "typescript-plain",
 	},
 	{
 		name: "JavaScript",
-		icon: "devicon-javascript-plain",
+		icon: "javascript-plain",
 	},
 	{
 		name: "Redux Toolkit",
-		icon: "devicon-redux-original",
+		icon: "redux-original",
 	},
 	{
 		name: "Tailwind CSS",
-		icon: "devicon-tailwindcss-plain",
+		icon: "tailwindcss-original",
 	},
 	{
 		name: "HTML",
-		icon: "devicon-html5-plain",
+		icon: "html5-plain",
 	},
 	{
 		name: "CSS",
-		icon: "devicon-css3-plain",
+		icon: "css3-plain",
 	},
 	// Backend Technologies
 	{
 		name: "Node.js",
-		icon: "devicon-nodejs-plain",
+		icon: "nodejs-plain",
 	},
 	{
 		name: "Express.js",
-		icon: "devicon-express-original",
+		icon: "express-original",
 	},
 	{
 		name: "GraphQL",
-		icon: "devicon-graphql-plain",
+		icon: "graphql-plain",
 	},
 	{
 		name: "Python",
-		icon: "devicon-python-plain",
+		icon: "python-plain",
 	},
 	// Databases & DevOps
 	{
 		name: "MongoDB",
-		icon: "devicon-mongodb-plain",
+		icon: "mongodb-plain",
 	},
 	{
 		name: "SQL",
-		icon: "devicon-mysql-plain",
+		icon: "mysql-original",
 	},
 	{
 		name: "Git",
-		icon: "devicon-git-plain",
+		icon: "git-plain",
 	},
 	{
 		name: "Docker",
-		icon: "devicon-docker-plain",
+		icon: "docker-plain",
 	},
 	// Testing & Tools
 	{
 		name: "Jest",
-		icon: "devicon-jest-plain",
+		icon: "jest-plain",
 	},
 ];
 
