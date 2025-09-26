@@ -30,7 +30,7 @@ const technology: Technology[] = [
 		icon: "redux-original",
 	},
 	{
-		name: "Tailwind CSS",
+		name: "Tailwind",
 		icon: "tailwindcss-original",
 	},
 	{
@@ -40,6 +40,14 @@ const technology: Technology[] = [
 	{
 		name: "CSS",
 		icon: "css3-plain",
+	},
+	{
+		name: "Chakra UI",
+		icon: "chakraui-plain",
+	},
+	{
+		name: "Zustand",
+		icon: "zustand-plain",
 	},
 	// Backend Technologies
 	{
@@ -58,6 +66,10 @@ const technology: Technology[] = [
 		name: "Python",
 		icon: "python-plain",
 	},
+	{
+		name: "Nginx",
+		icon: "nginx-original",
+	},
 	// Databases & DevOps
 	{
 		name: "MongoDB",
@@ -75,10 +87,39 @@ const technology: Technology[] = [
 		name: "Docker",
 		icon: "docker-plain",
 	},
+	{
+		name: "Linux",
+		icon: "linux-plain",
+	},
+	{
+		name: "GitHub",
+		icon: "github-original",
+	},
+	{
+		name: "Vercel",
+		icon: "vercel-original",
+	},
 	// Testing & Tools
 	{
 		name: "Jest",
 		icon: "jest-plain",
+	},
+	{
+		name: "Postman",
+		icon: "postman-plain",
+	},
+	// Mobile & Documentation
+	{
+		name: "Expo",
+		icon: "expo-original",
+	},
+	{
+		name: "Markdown",
+		icon: "markdown-original",
+	},
+	{
+		name: "LaTeX",
+		icon: "latex-original",
 	},
 ];
 
