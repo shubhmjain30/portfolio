@@ -9,7 +9,11 @@ export interface Props {
 const { id, title } = Astro.props;
 ---
 
-<section id={id} class="flex flex-col gap-y-4" aria-labelledby={id + "-title"}>
-	{title && <Title title={title} />}
+<section
+	id={id}
+	class="flex flex-col gap-y-4"
+	aria-labelledby={title ? id + "-title" : undefined}
+>
+	{title && <Title title={title} level={2} id={id + "-title"} />}
 	<slot />
 </section>

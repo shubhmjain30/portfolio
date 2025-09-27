@@ -1,5 +1,14 @@
 ---
-const { title } = Astro.props;
+interface Props {
+	title: string;
+	level?: 2 | 3 | 4 | 5 | 6;
+	id?: string;
+}
+
+const { title, level = 2, id } = Astro.props;
+const Tag = `h${level}` as any;
 ---
 
-<div class="font-semibold text-sm primary">{title}</div>
+<Tag id={id} class="font-semibold text-sm primary">
+	{title}
+</Tag>

@@ -22,29 +22,80 @@ const {
 		<meta name="description" content={description} />
 		<meta name="author" content="Shubham Jain" />
 		<meta
-			name="keywords"
-			content="Shubham Jain, Software Developer, React, Node.js, TypeScript, Full Stack Developer, Web Development, Portfolio"
+			name="robots"
+			content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
 		/>
+		<meta name="googlebot" content="index, follow" />
+		<meta
+			name="keywords"
+			content="Shubham Jain, Software Developer, React, Node.js, TypeScript, Full Stack Developer, Web Development, Portfolio, Frontend, Backend, JavaScript"
+		/>
+		<meta name="theme-color" content="#000000" />
+		<meta name="color-scheme" content="dark light" />
+
+		<!-- Canonical URL -->
+		<link rel="canonical" href="https://shubhm.in/" />
+
+		<!-- Preconnect to external domains -->
+		<link
+			rel="preconnect"
+			href="https://fonts.googleapis.com"
+			crossorigin
+		/>
+		<link rel="dns-prefetch" href="https://fonts.gstatic.com" />
 
 		<!-- Preload critical assets -->
 		<link rel="preconnect" href="/icons/" crossorigin />
 		<link rel="dns-prefetch" href="/icons/" />
 
-		<!-- Open Graph / Facebook -->
-		<meta property="og:type" content="website" />
-		<meta property="og:title" content={title} />
-		<meta property="og:description" content={description} />
+		<!-- Prefetch important navigation -->
+		<link rel="prefetch" href="/" />
 
-		<!-- Twitter -->
-		<meta name="twitter:card" content="summary" />
-		<meta name="twitter:title" content={title} />
-		<meta name="twitter:description" content={description} />
+		<!-- Favicon and app icons -->
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/png" href="/favicon.png" />
+
+		<!-- JSON-LD Structured Data -->
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "Person",
+				"name": "Shubham Jain",
+				"jobTitle": "Software Developer",
+				"description": "Software Developer passionate about creating thoughtful user experiences and building scalable digital platforms. Specializing in React, Node.js, and modern web technologies.",
+				"url": "https://shubhm.in",
+				"email": "shubhmj.dev@gmail.com",
+				"sameAs": [
+					"https://github.com/shubhmjain30",
+					"https://linkedin.com/in/shubhmjain30"
+				],
+				"knowsAbout": [
+					"React",
+					"Node.js",
+					"TypeScript",
+					"JavaScript",
+					"Full Stack Development",
+					"Web Development",
+					"Frontend Development",
+					"Backend Development",
+					"UI/UX Design"
+				]
+			}
+		</script>
 
 		<title>{title}</title>
 	</head>
 
 	<body>
-		<main class="main">
+		<!-- Skip to main content for accessibility -->
+		<a
+			href="#main-content"
+			class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-primary text-background px-4 py-2 rounded"
+		>
+			Skip to main content
+		</a>
+
+		<main id="main-content" class="main" role="main">
 			<slot />
 		</main>
 	</body>

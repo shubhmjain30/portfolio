@@ -3,51 +3,90 @@ import { Icon, Section, ThemeSwitch } from "@components";
 import { about, experience, link, technology } from "@constants";
 ---
 
-<!-- MARK: Main -->
+<!-- MARK: Hero/Main -->
 <Section id="main-section">
-	<div id="intro">
-		<h1 class="font-medium primary">Shubham Jain</h1>
-		<p class="secondary">developer</p>
-	</div>
+	<header id="intro" itemscope itemtype="https://schema.org/Person">
+		<h1 class="font-medium primary" itemprop="name">Shubham Jain</h1>
+		<p class="secondary" itemprop="jobTitle">Software Developer</p>
+		<meta itemprop="url" content="https://shubhm.in" />
+	</header>
 </Section>
 
 <!-- MARK: About -->
-<Section id="about-section">
-	{
-		about.map(({ text, className }) => (
-			<p class={className || "secondary"}>{text}</p>
-		))
-	}
+<Section id="about-section" title="About">
+	<div itemscope itemtype="https://schema.org/Person">
+		{
+			about.map(({ text, className }, index) => (
+				<p
+					class={className || "secondary"}
+					itemprop={index === 0 ? "description" : undefined}
+				>
+					{text}
+				</p>
+			))
+		}
+	</div>
 </Section>
 
 <!-- MARK: Experience -->
-<Section id="experience-section" title="work">
-	{
-		experience.map(({ company, role, year }) => (
-			<div class="flex justify-between items-start">
-				<div class="flex flex-col">
-					<div class="font-medium primary">{role}</div>
-					<div class="italic secondary">{company}</div>
+<Section id="experience-section" title="Work Experience">
+	<div itemscope itemtype="https://schema.org/Person">
+		{
+			experience.map(({ company, role, year }) => (
+				<div
+					class="flex justify-between items-start"
+					itemscope
+					itemprop="worksFor"
+					itemtype="https://schema.org/WorkRole"
+				>
+					<div class="flex flex-col">
+						<div class="font-medium primary" itemprop="roleName">
+							{role}
+						</div>
+						<div
+							class="italic secondary"
+							itemprop="worksFor"
+							itemscope
+							itemtype="https://schema.org/Organization"
+						>
+							<span itemprop="name">{company}</span>
+						</div>
+					</div>
+					<time class="font-light secondary" itemprop="startDate">
+						{year}
+					</time>
 				</div>
-				<div class="font-light secondary">{year}</div>
-			</div>
-		))
-	}
+			))
+		}
+	</div>
 </Section>
 
 <!-- MARK: Technology -->
-<Section id="technology-section" title="tech stack">
+<Section id="technology-section" title="Technical Skills">
 	<div
 		class="grid gap-6"
 		style="grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));"
+		itemscope
+		itemtype="https://schema.org/Person"
 	>
 		{
 			technology.map(({ name, icon }) => (
-				<div class="flex flex-col items-center gap-2" aria-label={name}>
+				<div
+					class="flex flex-col items-center gap-2"
+					aria-label={`${name} technology`}
+					itemprop="knowsAbout"
+					itemscope
+					itemtype="https://schema.org/Thing"
+				>
 					<div class="w-14 h-14 flex items-center justify-center border border-secondary rounded-lg p-4">
 						<Icon icon={icon} />
 					</div>
-					<span class="sm center select-none secondary">{name}</span>
+					<span
+						class="sm center select-none secondary"
+						itemprop="name"
+					>
+						{name}
+					</span>
 				</div>
 			))
 		}
