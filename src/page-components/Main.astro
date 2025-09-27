@@ -67,12 +67,12 @@ import { about, experience, link, technology } from "@constants";
 
 		<div class="flex flex-col flex-nowrap gap-2">
 			{
-				link.map(({ name, url, description }) => (
+				link.map(({ name, url, description, color }) => (
 					<a
 						href={url}
 						target="_blank"
 						rel="noopener noreferrer"
-						class="secondary nowrap underline underline-offset-3 hover:no-underline transition-all duration-200"
+						class={`nowrap underline underline-offset-3 hover:no-underline transition-all duration-200 ${color ? `${color}` : "secondary"}`}
 						aria-label={description}
 						title={description}
 					>
