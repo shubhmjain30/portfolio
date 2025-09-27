@@ -25,35 +25,35 @@ import { Icon } from "@components";
 		const switchButton = document.getElementById("theme-switch");
 		if (!switchButton) return;
 
+		// Cache DOM elements to avoid repeated queries
+		const sunIcon = switchButton.querySelector(".sun-icon") as HTMLElement;
+		const moonIcon = switchButton.querySelector(
+			".moon-icon"
+		) as HTMLElement;
+
+		if (!sunIcon || !moonIcon) return;
+
 		const { initTheme, toggleTheme } = createThemeToggle();
+		const documentElement = document.documentElement;
 
-		function updateIcons() {
-			if (!switchButton) return;
+		// Cache current theme state to avoid unnecessary updates
+		let currentTheme = documentElement.getAttribute("data-theme");
 
-			const theme = document.documentElement.getAttribute("data-theme");
+		// Optimized icon update with direct style manipulation
+		function updateIcons(theme = currentTheme) {
 			const isDark = theme === "dark";
 
-			const sunIcon = switchButton.querySelector(
-				".sun-icon"
-			) as HTMLElement;
-			const moonIcon = switchButton.querySelector(
-				".moon-icon"
-			) as HTMLElement;
-
-			if (sunIcon && moonIcon) {
-				if (isDark) {
-					// Dark mode: show sun icon (to switch to light)
-					sunIcon.style.opacity = "1";
-					sunIcon.style.transform = "scale(1)";
-					moonIcon.style.opacity = "0";
-					moonIcon.style.transform = "scale(0)";
-				} else {
-					// Light mode: show moon icon (to switch to dark)
-					sunIcon.style.opacity = "0";
-					sunIcon.style.transform = "scale(0)";
-					moonIcon.style.opacity = "1";
-					moonIcon.style.transform = "scale(1)";
-				}
+			// Use transform3d for hardware acceleration and batch style changes
+			if (isDark) {
+				sunIcon.style.cssText =
+					"opacity: 1; transform: scale3d(1,1,1);";
+				moonIcon.style.cssText =
+					"opacity: 0; transform: scale3d(0,0,1);";
+			} else {
+				sunIcon.style.cssText =
+					"opacity: 0; transform: scale3d(0,0,1);";
+				moonIcon.style.cssText =
+					"opacity: 1; transform: scale3d(1,1,1);";
 			}
 		}
 
@@ -61,28 +61,56 @@ import { Icon } from "@components";
 		initTheme();
 		updateIcons();
 
-		function handleToggle() {
-			toggleTheme();
-			updateIcons();
-		}
+		// Optimized toggle handler
+		const handleToggle = () => {
+			const newTheme = toggleTheme();
+			currentTheme = newTheme;
+			updateIcons(newTheme);
+		};
 
-		switchButton.addEventListener("click", handleToggle);
+		switchButton.addEventListener("click", handleToggle, { passive: true });
 
-		// Also listen for theme changes from other sources
-		const observer = new MutationObserver(updateIcons);
-		observer.observe(document.documentElement, {
+		// Throttled mutation observer for external theme changes
+		let observerTimeout: ReturnType<typeof setTimeout>;
+		const observer = new MutationObserver(() => {
+			clearTimeout(observerTimeout);
+			observerTimeout = setTimeout(() => {
+				const theme = documentElement.getAttribute("data-theme");
+				if (theme !== currentTheme) {
+					currentTheme = theme;
+					updateIcons(theme);
+				}
+			}, 16); // ~60fps throttling
+		});
+
+		observer.observe(documentElement, {
 			attributes: true,
 			attributeFilter: ["data-theme"],
 		});
+
+		// Cleanup function for navigation
+		return () => {
+			switchButton.removeEventListener("click", handleToggle);
+			observer.disconnect();
+			clearTimeout(observerTimeout);
+		};
 	}
 
-	// Initialize when DOM is loaded
-	if (document.readyState === "loading") {
-		document.addEventListener("DOMContentLoaded", initThemeSwitch);
+	// Optimized initialization
+	let cleanup: (() => void) | undefined = undefined;
+
+	function init() {
+		cleanup?.(); // Clean up previous instance
+		cleanup = initThemeSwitch();
+	}
+
+	// Use more efficient ready state check
+	if (document.readyState !== "loading") {
+		init();
 	} else {
-		initThemeSwitch();
+		document.addEventListener("DOMContentLoaded", init, { once: true });
 	}
 
-	// Re-initialize on navigation (for SPA-like behavior)
-	document.addEventListener("astro:page-load", initThemeSwitch);
+	// Re-initialize on navigation with cleanup
+	document.addEventListener("astro:page-load", init);
 </script>
