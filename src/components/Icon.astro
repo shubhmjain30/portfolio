@@ -22,6 +22,8 @@ const iconPath = getIconPath(icon);
 			alt={icon}
 			class={`w-6 h-6 icon ${className}`}
 			loading="lazy"
+			decoding="async"
+			fetchpriority="low"
 		/>
 	:	null
 }

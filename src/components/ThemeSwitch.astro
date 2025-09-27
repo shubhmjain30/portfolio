@@ -18,7 +18,7 @@ import { Icon } from "@components";
 	/>
 </div>
 
-<script>
+<script is:inline>
 	import { createThemeToggle } from "../utils/theme";
 
 	function initThemeSwitch() {
@@ -26,10 +26,8 @@ import { Icon } from "@components";
 		if (!switchButton) return;
 
 		// Cache DOM elements to avoid repeated queries
-		const sunIcon = switchButton.querySelector(".sun-icon") as HTMLElement;
-		const moonIcon = switchButton.querySelector(
-			".moon-icon"
-		) as HTMLElement;
+		const sunIcon = switchButton.querySelector(".sun-icon");
+		const moonIcon = switchButton.querySelector(".moon-icon");
 
 		if (!sunIcon || !moonIcon) return;
 
@@ -74,7 +72,7 @@ import { Icon } from "@components";
 		switchButton.addEventListener("click", handleToggle, { passive: true });
 
 		// Throttled mutation observer for external theme changes
-		let observerTimeout: ReturnType<typeof setTimeout>;
+		let observerTimeout;
 		const observer = new MutationObserver(() => {
 			clearTimeout(observerTimeout);
 			observerTimeout = setTimeout(() => {
@@ -100,7 +98,7 @@ import { Icon } from "@components";
 	}
 
 	// Optimized initialization
-	let cleanup: (() => void) | undefined = undefined;
+	let cleanup = undefined;
 
 	function init() {
 		cleanup?.(); // Clean up previous instance

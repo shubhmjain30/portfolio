@@ -18,7 +18,7 @@ const { words, className } = Astro.props;
 </span>
 
 <script is:inline>
-	// Defer script execution to improve LCP
+	// Defer script execution to improve LCP and prevent render blocking
 	(function () {
 		// Use requestIdleCallback or fallback to setTimeout for better performance
 		const scheduleWork =
