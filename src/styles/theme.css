@@ -1,22 +1,24 @@
 /* Base (default / light theme) */
 :root {
-	--theme-background: 255 255 255; /* white */
-	--theme-foreground: 0 0 0; /* black */
-	--theme-primary: 59 130 246; /* blue-500 */
-	--theme-secondary: 107 114 128; /* gray-500 */
+	--theme-background: #f8f8f8;
+	--theme-foreground: #141414;
+	--theme-primary: #6a6a6a;
+	--theme-secondary: #cfcfcf;
+	--theme-highlight: #3b82f6;
 }
 
 /* Dark theme */
 [data-theme="dark"] {
-	--theme-background: 17 24 39; /* gray-900 */
-	--theme-foreground: 255 255 255; /* white */
-	--theme-primary: 147 197 253; /* blue-300 */
-	--theme-secondary: 156 163 175; /* gray-400 */
+	--theme-background: #141414;
+	--theme-foreground: #f8f8f8;
+	--theme-primary: #cfcfcf;
+	--theme-secondary: #6a6a6a;
+	--theme-highlight: #3b82f6;
 }
 
 /* Apply theme colors */
 body {
-	background-color: rgb(var(--theme-background));
-	color: rgb(var(--theme-foreground));
+	background-color: var(--theme-background);
+	color: var(--theme-foreground);
 	transition: background-color 0.3s ease, color 0.3s ease;
 }
