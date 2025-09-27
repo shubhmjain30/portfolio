@@ -30,16 +30,20 @@ import { about, experience, link, technology } from "@constants";
 
 <!-- MARK: Experience -->
 <Section id="experience-section" title="Work Experience">
-	<div itemscope itemtype="https://schema.org/Person">
+	<div
+		class="flex flex-col gap-4"
+		itemscope
+		itemtype="https://schema.org/Person"
+	>
 		{
 			experience.map(({ company, role, year }) => (
 				<div
-					class="flex justify-between items-start"
+					class="flex flex-wrap justify-between items-start gap-2"
 					itemscope
 					itemprop="worksFor"
 					itemtype="https://schema.org/WorkRole"
 				>
-					<div class="flex flex-col">
+					<div class="flex flex-col min-w-0 flex-1">
 						<div class="font-medium primary" itemprop="roleName">
 							{role}
 						</div>
@@ -52,7 +56,10 @@ import { about, experience, link, technology } from "@constants";
 							<span itemprop="name">{company}</span>
 						</div>
 					</div>
-					<time class="font-light secondary" itemprop="startDate">
+					<time
+						class="font-light secondary text-xs sm:text-sm shrink-0"
+						itemprop="startDate"
+					>
 						{year}
 					</time>
 				</div>
