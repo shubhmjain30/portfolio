@@ -9,6 +9,6 @@ const { title, level = 2, id } = Astro.props;
 const Tag = `h${level}` as any;
 ---
 
-<Tag id={id} class="font-semibold text-sm primary">
+<Tag id={id} class="font-medium text-sm primary">
 	{title}
 </Tag>

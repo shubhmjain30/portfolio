@@ -9,7 +9,7 @@ const about: AboutItem[] = [
 		className: "font-medium primary",
 	},
 	{
-		text: "I'm a developer passionate about creating thoughtful user experiences and building scalable digital platforms. With a sharp focus on detail and design, I enjoy turning ideas into intuitive, high-performing interfaces.",
+		text: "I'm a developer, passionate about creating thoughtful user experiences and building scalable digital platforms. With a sharp focus on detail and design, I enjoy turning ideas into intuitive, high-performing interfaces.",
 	},
 	{
 		text: "My journey has taken me from early college projects to SaaS platforms and financial services applications, to mentoring teams and exploring the potential of generative AI. I believe in solving problems with creativity and precision—where simplicity meets functionality.",
