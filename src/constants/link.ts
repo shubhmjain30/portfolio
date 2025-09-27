@@ -2,6 +2,7 @@ type Link = {
 	name: string;
 	url: string;
 	description: string;
+	color?: "primary" | "secondary" | "highlight";
 };
 
 const link: Link[] = [
@@ -21,6 +22,7 @@ const link: Link[] = [
 		name: "Say hello",
 		url: "mailto:shubhmj.dev@gmail.com",
 		description: "Send an email to Shubham Jain at shubhmj.dev@gmail.com",
+		color: "highlight",
 	},
 ];
 export default link;
