@@ -1,10 +1,10 @@
 ---
 interface Props {
 	icon: string;
-	color?: "primary" | "secondary";
+	class?: string;
 }
 
-const { icon } = Astro.props;
+const { icon, class: className } = Astro.props;
 
 const getIconPath = (iconName: string) => {
 	// Remove 'devicon-' prefix and get the SVG file name
@@ -17,6 +17,11 @@ const iconPath = getIconPath(icon);
 
 {
 	iconPath ?
-		<img src={iconPath} alt={icon} class="w-6 h-6 icon" loading="lazy" />
+		<img
+			src={iconPath}
+			alt={icon}
+			class={`w-6 h-6 icon ${className}`}
+			loading="lazy"
+		/>
 	:	null
 }
