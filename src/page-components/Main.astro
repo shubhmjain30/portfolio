@@ -6,14 +6,18 @@ import { about, experience, link, technology } from "@constants";
 <!-- MARK: Main -->
 <Section id="main-section">
 	<div id="intro">
-		<h1 class="font-medium">Shubham Jain</h1>
-		<p>developer</p>
+		<h1 class="font-medium primary">Shubham Jain</h1>
+		<p class="secondary">developer</p>
 	</div>
 </Section>
 
 <!-- MARK: About -->
 <Section id="about-section">
-	{about.map(({ text, className }) => <p class={className || ""}>{text}</p>)}
+	{
+		about.map(({ text, className }) => (
+			<p class={className || "secondary"}>{text}</p>
+		))
+	}
 </Section>
 
 <!-- MARK: Experience -->
@@ -22,10 +26,10 @@ import { about, experience, link, technology } from "@constants";
 		experience.map(({ company, role, year }) => (
 			<div class="flex justify-between items-start">
 				<div class="flex flex-col">
-					<div class="font-medium">{role}</div>
-					<div class="italic text-xs">{company}</div>
+					<div class="font-medium primary">{role}</div>
+					<div class="italic xs secondary">{company}</div>
 				</div>
-				<div class="text-right font-light text-xs">{year}</div>
+				<div class="right font-light xs secondary">{year}</div>
 			</div>
 		))
 	}
@@ -40,10 +44,10 @@ import { about, experience, link, technology } from "@constants";
 		{
 			technology.map(({ name, icon }) => (
 				<div class="flex flex-col items-center gap-2" aria-label={name}>
-					<div class="w-14 h-14 flex items-center justify-center border rounded-lg p-4">
+					<div class="w-14 h-14 flex items-center justify-center border border-secondary rounded-lg p-4">
 						<Icon icon={icon} />
 					</div>
-					<span class="text-sm text-center select-none">{name}</span>
+					<span class="sm center select-none secondary">{name}</span>
 				</div>
 			))
 		}
@@ -54,7 +58,7 @@ import { about, experience, link, technology } from "@constants";
 <Section id="colophon-section" title="colophon">
 	<div class="flex flex-col items-start sm:flex-row justify-between gap-4">
 		<div class="flex flex-col gap-3">
-			<p class="max-w-sm">
+			<p class="max-w-sm secondary">
 				Designed and written with care. Inspired by simplicity, crafted
 				for clarity.
 			</p>
@@ -68,7 +72,7 @@ import { about, experience, link, technology } from "@constants";
 						href={url}
 						target="_blank"
 						rel="noopener noreferrer"
-						class="text-nowrap underline underline-offset-3 hover:no-underline transition-all duration-200"
+						class="secondary nowrap underline underline-offset-3 hover:no-underline transition-all duration-200"
 						aria-label={description}
 						title={description}
 					>

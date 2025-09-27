@@ -1,12 +1,12 @@
 ---
+interface Props {
+	icon: string;
+	color?: "primary" | "secondary";
+}
+
 const { icon } = Astro.props;
 
-// Handle special icons that don't have SVG files
 const getIconPath = (iconName: string) => {
-	if (iconName === "email") {
-		return null;
-	}
-
 	// Remove 'devicon-' prefix and get the SVG file name
 	const svgName = iconName + ".svg";
 	return `/icons/${svgName}`;
@@ -17,11 +17,6 @@ const iconPath = getIconPath(icon);
 
 {
 	iconPath ?
-		<img
-			src={iconPath}
-			alt={icon}
-			class="w-6 h-6 filter brightness-0 invert"
-			loading="lazy"
-		/>
+		<img src={iconPath} alt={icon} class="w-6 h-6 icon" loading="lazy" />
 	:	null
 }

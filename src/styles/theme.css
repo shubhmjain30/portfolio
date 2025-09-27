@@ -1,24 +1,54 @@
 /* Base (default / light theme) */
 :root {
 	--theme-background: #f8f8f8;
-	--theme-foreground: #141414;
-	--theme-primary: #6a6a6a;
-	--theme-secondary: #cfcfcf;
+	--theme-primary: #141414;
+	--theme-secondary: #6a6a6a;
 	--theme-highlight: #3b82f6;
 }
 
 /* Dark theme */
 [data-theme="dark"] {
 	--theme-background: #141414;
-	--theme-foreground: #f8f8f8;
-	--theme-primary: #cfcfcf;
-	--theme-secondary: #6a6a6a;
+	--theme-primary: #f8f8f8;
+	--theme-secondary: #cfcfcf;
 	--theme-highlight: #3b82f6;
 }
 
 /* Apply theme colors */
 body {
 	background-color: var(--theme-background);
-	color: var(--theme-foreground);
 	transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Text color utilities */
+.primary {
+	color: var(--theme-primary);
+}
+
+.secondary {
+	color: var(--theme-secondary);
+}
+
+.highlight {
+	color: var(--theme-highlight);
+}
+
+/* Border color utilities */
+.border-primary {
+	border-color: var(--theme-primary);
+}
+
+.border-secondary {
+	border-color: var(--theme-secondary);
+}
+
+/* Icon filter utilities */
+.icon {
+	filter: brightness(0) saturate(100%) invert(41%) sepia(0%) saturate(0%)
+		hue-rotate(194deg) brightness(99%) contrast(92%);
+}
+
+[data-theme="dark"] .icon {
+	filter: brightness(0) saturate(100%) invert(81%) sepia(0%) saturate(0%)
+		hue-rotate(244deg) brightness(108%) contrast(81%);
 }

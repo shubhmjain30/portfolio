@@ -6,7 +6,7 @@ type AboutItem = {
 const about: AboutItem[] = [
 	{
 		text: "At the intersection of design and code, I craft human-centered products.",
-		className: "font-medium",
+		className: "font-medium primary",
 	},
 	{
 		text: "I'm a developer passionate about creating thoughtful user experiences and building scalable digital platforms. With a sharp focus on detail and design, I enjoy turning ideas into intuitive, high-performing interfaces.",
