@@ -41,25 +41,28 @@ import { Icon } from "@components";
 
 		// Optimized icon update with direct style manipulation
 		function updateIcons(theme = currentTheme) {
-			const isDark = theme === "dark";
+			const isLight = theme === "light";
 
 			// Use transform3d for hardware acceleration and batch style changes
-			if (isDark) {
-				sunIcon.style.cssText =
-					"opacity: 1; transform: scale3d(1,1,1);";
+			// Light theme shows moon icon (to switch to dark)
+			// Dark theme shows sun icon (to switch to light)
+			if (isLight) {
 				moonIcon.style.cssText =
+					"opacity: 1; transform: scale3d(1,1,1);";
+				sunIcon.style.cssText =
 					"opacity: 0; transform: scale3d(0,0,1);";
 			} else {
 				sunIcon.style.cssText =
-					"opacity: 0; transform: scale3d(0,0,1);";
-				moonIcon.style.cssText =
 					"opacity: 1; transform: scale3d(1,1,1);";
+				moonIcon.style.cssText =
+					"opacity: 0; transform: scale3d(0,0,1);";
 			}
 		}
 
 		// Initialize theme and icons
-		initTheme();
-		updateIcons();
+		const initialTheme = initTheme();
+		currentTheme = initialTheme;
+		updateIcons(initialTheme);
 
 		// Optimized toggle handler
 		const handleToggle = () => {
