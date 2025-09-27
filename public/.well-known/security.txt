@@ -1,0 +1,5 @@
+Contact: mailto:shubhmj.dev@gmail.com
+Contact: https://github.com/shubhmjain30
+Expires: 2026-09-27T12:00:00.000Z
+Preferred-Languages: en
+Canonical: https://shubhm.in/.well-known/security.txt

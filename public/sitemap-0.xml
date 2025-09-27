@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://shubhm.in/</loc>
+    <lastmod>2025-09-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://shubhm.in/og-image.png</image:loc>
+      <image:title>Shubham Jain - Software Developer Portfolio</image:title>
+      <image:caption>Portfolio website showcasing web development projects and skills</image:caption>
+    </image:image>
+  </url>
+</urlset>
