@@ -1,15 +1,5 @@
 ---
 const currentYear = new Date().getFullYear();
-const currentHour = new Date().getHours();
-
-let greeting;
-if (currentHour < 12) {
-	greeting = "Have a nice morning!";
-} else if (currentHour < 18) {
-	greeting = "Have a nice afternoon!";
-} else {
-	greeting = "Have a nice evening!";
-}
 ---
 
 <footer
@@ -17,5 +7,23 @@ if (currentHour < 12) {
 	class="flex justify-between secondary border-t border-secondary pt-4 mt-4"
 >
 	<p class="font-medium">&copy; {currentYear}</p>
-	<p>{greeting}</p>
+	<p id="greeting">Have a nice day!</p>
 </footer>
+
+<script is:inline>
+	// Update greeting based on user's local time (deferred for performance)
+	(() => {
+		const currentHour = new Date().getHours();
+		const greetingElement = document.getElementById("greeting");
+
+		if (!greetingElement) return;
+
+		// Use ternary operators for better performance
+		const greeting =
+			currentHour < 12 ? "Have a nice morning!"
+			: currentHour < 18 ? "Have a nice afternoon!"
+			: "Have a nice evening!";
+
+		greetingElement.textContent = greeting;
+	})();
+</script>
