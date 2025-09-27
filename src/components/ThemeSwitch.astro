@@ -10,16 +10,58 @@ import { Icon } from "@components";
 >
 	<Icon
 		icon="sun"
-		class="sun-icon absolute w-full h-full transition-all duration-300"
+		class="sun-icon absolute w-full h-full transition-all duration-300 opacity-0 scale-0"
 	/>
 	<Icon
 		icon="moon"
-		class="moon-icon absolute w-full h-full transition-all duration-300"
+		class="moon-icon absolute w-full h-full transition-all duration-300 opacity-100 scale-100"
 	/>
 </div>
 
 <script is:inline>
-	import { createThemeToggle } from "../utils/theme";
+	function createThemeToggle() {
+		const root = document.documentElement;
+
+		// Get saved theme from localStorage or default to current attribute
+		function getCurrentTheme() {
+			return (
+				localStorage.getItem("theme") ||
+				root.getAttribute("data-theme") ||
+				"dark"
+			);
+		}
+
+		// Initialize theme on page load
+		function initTheme() {
+			const savedTheme = getCurrentTheme();
+			root.setAttribute("data-theme", savedTheme);
+			return savedTheme;
+		}
+
+		// Toggle between light and dark themes
+		function toggleTheme() {
+			const current = root.getAttribute("data-theme") || "light";
+			const newTheme = current === "light" ? "dark" : "light";
+
+			root.setAttribute("data-theme", newTheme);
+			localStorage.setItem("theme", newTheme);
+
+			// Add a subtle animation effect
+			root.style.transition =
+				"background-color 0.3s ease, color 0.3s ease";
+			setTimeout(() => {
+				root.style.transition = "";
+			}, 300);
+
+			return newTheme;
+		}
+
+		return {
+			getCurrentTheme,
+			initTheme,
+			toggleTheme,
+		};
+	}
 
 	function initThemeSwitch() {
 		const switchButton = document.getElementById("theme-switch");
@@ -37,23 +79,22 @@ import { Icon } from "@components";
 		// Cache current theme state to avoid unnecessary updates
 		let currentTheme = documentElement.getAttribute("data-theme");
 
-		// Optimized icon update with direct style manipulation
+		// Optimized icon update with CSS classes
 		function updateIcons(theme = currentTheme) {
 			const isLight = theme === "light";
 
-			// Use transform3d for hardware acceleration and batch style changes
 			// Light theme shows moon icon (to switch to dark)
 			// Dark theme shows sun icon (to switch to light)
 			if (isLight) {
-				moonIcon.style.cssText =
-					"opacity: 1; transform: scale3d(1,1,1);";
-				sunIcon.style.cssText =
-					"opacity: 0; transform: scale3d(0,0,1);";
+				moonIcon.classList.remove("opacity-0", "scale-0");
+				moonIcon.classList.add("opacity-100", "scale-100");
+				sunIcon.classList.remove("opacity-100", "scale-100");
+				sunIcon.classList.add("opacity-0", "scale-0");
 			} else {
-				sunIcon.style.cssText =
-					"opacity: 1; transform: scale3d(1,1,1);";
-				moonIcon.style.cssText =
-					"opacity: 0; transform: scale3d(0,0,1);";
+				sunIcon.classList.remove("opacity-0", "scale-0");
+				sunIcon.classList.add("opacity-100", "scale-100");
+				moonIcon.classList.remove("opacity-100", "scale-100");
+				moonIcon.classList.add("opacity-0", "scale-0");
 			}
 		}
 
