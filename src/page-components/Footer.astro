@@ -7,7 +7,7 @@ const currentYear = new Date().getFullYear();
 	class="flex justify-between secondary border-t border-secondary pt-4 mt-4"
 >
 	<p class="font-medium">&copy; {currentYear}</p>
-	<p id="greeting">Have a nice day!</p>
+	<p id="greeting">have a nice day!</p>
 </footer>
 
 <script is:inline>
@@ -20,9 +20,9 @@ const currentYear = new Date().getFullYear();
 
 		// Use ternary operators for better performance
 		const greeting =
-			currentHour < 12 ? "Have a nice morning!"
-			: currentHour < 18 ? "Have a nice afternoon!"
-			: "Have a nice evening!";
+			currentHour < 12 ? "have a nice morning!"
+			: currentHour < 18 ? "have a nice afternoon!"
+			: "have a nice evening!";
 
 		greetingElement.textContent = greeting;
 	})();

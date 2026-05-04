@@ -6,99 +6,99 @@ type Technology = {
 const technology: Technology[] = [
 	// Frontend Technologies
 	{
-		name: "React.js",
+		name: "react.js",
 		icon: "react-original",
 	},
 	{
-		name: "Next.js",
+		name: "next.js",
 		icon: "nextjs-plain",
 	},
 	{
-		name: "Astro",
+		name: "astro",
 		icon: "astro-plain",
 	},
 	{
-		name: "TypeScript",
+		name: "typescript",
 		icon: "typescript-plain",
 	},
 	{
-		name: "JavaScript",
+		name: "javascript",
 		icon: "javascript-plain",
 	},
 	{
-		name: "Redux",
+		name: "redux",
 		icon: "redux-original",
 	},
 	{
-		name: "Tailwind CSS",
+		name: "tailwind css",
 		icon: "tailwindcss-original",
 	},
 	{
-		name: "HTML",
+		name: "html",
 		icon: "html5-plain",
 	},
 	{
-		name: "CSS",
+		name: "css",
 		icon: "css3-plain",
 	},
 	{
-		name: "Chakra UI",
+		name: "chakra ui",
 		icon: "chakraui-plain",
 	},
 	// Backend Technologies
 	{
-		name: "Node.js",
+		name: "node.js",
 		icon: "nodejs-plain",
 	},
 	{
-		name: "Express.js",
+		name: "express.js",
 		icon: "express-original",
 	},
 	{
-		name: "GraphQL",
+		name: "graphql",
 		icon: "graphql-plain",
 	},
 	{
-		name: "Python",
+		name: "python",
 		icon: "python-plain",
 	},
 	{
-		name: "Nginx",
+		name: "nginx",
 		icon: "nginx-original",
 	},
 	// Databases & DevOps
 	{
-		name: "MongoDB",
+		name: "mongodb",
 		icon: "mongodb-plain",
 	},
 	{
-		name: "SQL",
+		name: "sql",
 		icon: "mysql-original",
 	},
 	{
-		name: "Git",
+		name: "git",
 		icon: "git-plain",
 	},
 	{
-		name: "Docker",
+		name: "docker",
 		icon: "docker-plain",
 	},
 	// Testing & Tools
 	{
-		name: "Jest",
+		name: "jest",
 		icon: "jest-plain",
 	},
 	// Mobile & Documentation
 	{
-		name: "Expo",
+		name: "expo",
 		icon: "expo-original",
 	},
 	{
-		name: "Markdown",
+		name: "markdown",
 		icon: "markdown-original",
 	},
 	{
-		name: "LaTeX",
+		name: "latex",
 		icon: "latex-original",
 	},
 ];

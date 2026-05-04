@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { PhotoModal, PixelDog } from "@components";
 
 // Props for page metadata
 interface Props {
@@ -98,5 +99,37 @@ const {
 		<main id="main-content" class="main" role="main">
 			<slot />
 		</main>
+
+		<PixelDog />
+		<PhotoModal />
+
+		<script is:inline>
+			// A little hello for fellow devs poking around in DevTools.
+			(() => {
+				try {
+					const big =
+						"color:#69aaff;font-size:14px;font-weight:700;font-family:ui-monospace,monospace;";
+					const dim =
+						"color:#cfcfcf;font-size:12px;font-family:ui-monospace,monospace;";
+					const link =
+						"color:#69aaff;font-size:12px;font-family:ui-monospace,monospace;text-decoration:underline;";
+					console.log(
+						"%chey, you found the console 👋\n" +
+							"%cnice taste. if you're hiring or just want to nerd out about\n" +
+							"easing curves, weird bugs, or really specific shades of gray —\n" +
+							"%cmail: shubhmj.dev@gmail.com",
+						big,
+						dim,
+						link
+					);
+					console.log(
+						"%cps. there's a tiny dog following your cursor. say hi.",
+						"color:#888;font-style:italic;font-size:11px;"
+					);
+				} catch (_) {
+					/* no-op */
+				}
+			})();
+		</script>
 	</body>
 </html>

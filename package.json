@@ -3,6 +3,9 @@
 	"type": "module",
 	"version": "0.0.1",
 	"scripts": {
+		"photos": "node scripts/photos.mjs",
+		"predev": "node scripts/photos.mjs",
+		"prebuild": "node scripts/photos.mjs",
 		"dev": "astro dev",
 		"build": "astro build",
 		"preview": "astro preview",
@@ -12,7 +15,9 @@
 		"@tailwindcss/vite": "^4.1.13",
 		"astro": "^5.14.1",
 		"autoprefixer": "^10.4.21",
+		"heic-convert": "^2.1.0",
 		"postcss": "^8.5.6",
+		"sharp": "^0.33.5",
 		"tailwindcss": "^4.1.13"
 	}
 }

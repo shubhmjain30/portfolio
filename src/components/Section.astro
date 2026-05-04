@@ -4,9 +4,10 @@ import { Title } from ".";
 export interface Props {
 	id: string;
 	title?: string;
+	icon?: "camera" | "briefcase" | "wrench" | "asterisk";
 }
 
-const { id, title } = Astro.props;
+const { id, title, icon } = Astro.props;
 ---
 
 <section
@@ -14,6 +15,6 @@ const { id, title } = Astro.props;
 	class="flex flex-col gap-y-4"
 	aria-labelledby={title ? id + "-title" : undefined}
 >
-	{title && <Title title={title} level={2} id={id + "-title"} />}
+	{title && <Title title={title} level={2} id={id + "-title"} icon={icon} />}
 	<slot />
 </section>

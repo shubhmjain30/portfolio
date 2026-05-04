@@ -1,14 +1,26 @@
 ---
+import SectionIcon from "./SectionIcon.astro";
+
 interface Props {
 	title: string;
 	level?: 2 | 3 | 4 | 5 | 6;
 	id?: string;
+	icon?: "camera" | "briefcase" | "wrench" | "asterisk";
 }
 
-const { title, level = 2, id } = Astro.props;
+const { title, level = 2, id, icon } = Astro.props;
 const Tag = `h${level}` as any;
 ---
 
-<Tag id={id} class="font-medium text-sm primary">
-	{title}
+<Tag id={id} class="section-title font-medium text-sm primary">
+	{icon && <SectionIcon name={icon} />}
+	<span>{title}</span>
 </Tag>
+
+<style>
+	.section-title {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+</style>

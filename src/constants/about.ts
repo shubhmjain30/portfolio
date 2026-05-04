@@ -1,24 +1,34 @@
 type AboutItem = {
 	text: string;
 	className?: string;
+	// Optional: turn a substring of `text` into a clickable trigger.
+	// `match` must be present somewhere in `text`; `action` decides what happens.
+	link?: {
+		match: string;
+		action: "open-photos";
+	};
 };
 
 const about: AboutItem[] = [
 	{
-		text: "At the intersection of design and code, I craft human-centered products.",
+		text: "hi, i'm shubham — i make software things",
 		className: "font-medium primary",
 	},
 	{
-		text: "I'm a developer, passionate about creating thoughtful user experiences and building scalable digital platforms. With a sharp focus on detail and design, I enjoy turning ideas into intuitive, high-performing interfaces.",
+		text: "currently at eko, probably chasing a bug that only shows up on tuesdays. i started out on little college projects, slid into saas, then financial services, and somewhere along the way picked up a habit of mentoring folks and poking at generative ai.",
 	},
 	{
-		text: "My journey has taken me from early college projects to SaaS platforms and financial services applications, to mentoring teams and exploring the potential of generative AI. I believe in solving problems with creativity and precision—where simplicity meets functionality.",
+		text: "every day is a new ai day around here. a few years ago i'd spend twenty minutes googling why a div wouldn't center — now i just ask an llm and spend the saved time arguing with it about whether its answer is actually right. half my job is engineering, half is prompt-whispering, the rest is taste.",
 	},
 	{
-		text: "Curiosity fuels my work. Whether it's experimenting with design systems, optimizing performance, or adopting AI-driven workflows, I thrive on learning and creating solutions that endure.",
+		text: "i love the tiny details no one notices — easing curves, the exact gray of a border, the satisfying click of a good interaction. mildly obsessed with how things feel.",
 	},
 	{
-		text: "Outside of code, I enjoy music, design, and exploration—finding inspiration in the little details that make experiences meaningful.",
+		text: "when i'm not coding, i'm probably driving somewhere new, taking scenic photos i'll never properly sort, or rewatching a movie. i also read system design blogs and watch random system design videos — makes me feel like i know things, even though i'll only remember them vaguely. pun intended.",
+		link: { match: "scenic photos", action: "open-photos" },
+	},
+	{
+		text: "in my actual me-time, i wonder how software is going to evolve now that ai is in the room. half of what i do didn't exist when i started, so the other half probably hasn't been invented yet.",
 	},
 ];
 

@@ -1,0 +1,588 @@
+---
+// A tiny pixel dog (species: unclear) that chases a bone-shaped cursor.
+//
+// Behavior:
+//   - Cursor itself is a pixel bone — the OS pointer is hidden on hover devices.
+//   - Dog trots toward the bone whenever the cursor is moving.
+//   - When the cursor stops AND the dog catches up, the dog "eats" the bone:
+//     the bone shrinks frame by frame.
+//   - Once the bone is fully eaten, the dog sits idle.
+//   - As soon as you move the cursor again, the bone respawns at full size
+//     and the dog goes back to chasing.
+//   - After a long idle the dog falls asleep (zZz).
+//
+// Hidden on touch devices and respects prefers-reduced-motion.
+---
+
+<!-- Custom bone cursor -->
+<div id="bone-cursor" aria-hidden="true">
+	<svg viewBox="0 0 28 12" xmlns="http://www.w3.org/2000/svg">
+		<g class="bone-fill">
+			<rect x="6" y="3" width="16" height="6" rx="1" />
+			<circle cx="5" cy="3" r="3" />
+			<circle cx="5" cy="9" r="3" />
+			<circle cx="23" cy="3" r="3" />
+			<circle cx="23" cy="9" r="3" />
+		</g>
+		<g class="bone-stroke">
+			<rect
+				x="6"
+				y="3"
+				width="16"
+				height="6"
+				rx="1"
+				fill="none"
+				stroke-width="0.6"
+			/>
+			<circle cx="5" cy="3" r="3" fill="none" stroke-width="0.6" />
+			<circle cx="5" cy="9" r="3" fill="none" stroke-width="0.6" />
+			<circle cx="23" cy="3" r="3" fill="none" stroke-width="0.6" />
+			<circle cx="23" cy="9" r="3" fill="none" stroke-width="0.6" />
+		</g>
+	</svg>
+</div>
+
+<!-- Pixel dog -->
+<div id="pixel-dog" role="presentation" aria-hidden="true" data-state="sitting">
+	<svg
+		viewBox="0 0 32 24"
+		shape-rendering="crispEdges"
+		xmlns="http://www.w3.org/2000/svg"
+	>
+		<!-- Tail -->
+		<g class="dog-tail">
+			<rect x="4" y="9" width="2" height="2" />
+			<rect x="5" y="7" width="2" height="2" />
+			<rect x="6" y="9" width="2" height="2" />
+		</g>
+
+		<!-- Body -->
+		<g class="dog-body">
+			<rect x="6" y="10" width="16" height="6" />
+			<rect x="6" y="9" width="14" height="1" />
+			<rect x="8" y="14" width="12" height="1" class="dog-belly" />
+		</g>
+
+		<!-- Back legs -->
+		<g class="dog-leg dog-leg-back">
+			<rect x="8" y="16" width="2" height="4" />
+			<rect x="12" y="16" width="2" height="4" />
+		</g>
+
+		<!-- Front legs -->
+		<g class="dog-leg dog-leg-front">
+			<rect x="16" y="16" width="2" height="4" />
+			<rect x="20" y="16" width="2" height="4" />
+		</g>
+
+		<!-- Head -->
+		<g class="dog-head">
+			<rect x="19" y="6" width="7" height="7" />
+			<rect x="19" y="4" width="3" height="3" class="dog-ear" />
+			<rect x="25" y="10" width="3" height="3" />
+			<rect x="27" y="10" width="1" height="1" class="dog-nose" />
+			<rect x="23" y="8" width="1" height="1" class="dog-eye dog-eye-open" />
+			<rect
+				x="22"
+				y="9"
+				width="3"
+				height="1"
+				class="dog-eye dog-eye-closed"
+			/>
+		</g>
+
+		<!-- Munching mouth (only shown while eating) -->
+		<g class="dog-munch">
+			<rect x="25" y="12" width="3" height="1" />
+		</g>
+
+		<!-- Sleep zZz -->
+		<g class="dog-zzz">
+			<text
+				x="20"
+				y="3"
+				font-size="3"
+				font-family="ui-monospace, monospace"
+				font-weight="700"
+			>z
+			</text>
+			<text
+				x="23"
+				y="1"
+				font-size="2.4"
+				font-family="ui-monospace, monospace"
+				font-weight="700"
+			>z
+			</text>
+		</g>
+	</svg>
+</div>
+
+<style>
+	/* Hide native cursor only on hover-capable devices, and only when JS marks ready */
+	@media (hover: hover) and (pointer: fine) {
+		:global(html.bone-cursor-on),
+		:global(html.bone-cursor-on body),
+		:global(html.bone-cursor-on a),
+		:global(html.bone-cursor-on button),
+		:global(html.bone-cursor-on input),
+		:global(html.bone-cursor-on label),
+		:global(html.bone-cursor-on *) {
+			cursor: none !important;
+		}
+	}
+
+	#bone-cursor {
+		position: fixed;
+		left: 0;
+		top: 0;
+		width: 28px;
+		height: 12px;
+		pointer-events: none;
+		/* Sits above modals/overlays — it IS the cursor. */
+		z-index: 100;
+		transform: translate3d(-100px, -100px, 0) scale(1);
+		transform-origin: center center;
+		will-change: transform, opacity;
+		opacity: 0;
+		transition: opacity 0.18s ease;
+	}
+	#bone-cursor.is-ready {
+		opacity: 1;
+	}
+	#bone-cursor.is-eaten {
+		opacity: 0;
+	}
+	#bone-cursor svg {
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+	}
+	#bone-cursor .bone-fill {
+		fill: var(--theme-primary);
+	}
+	#bone-cursor .bone-stroke {
+		stroke: var(--theme-background);
+	}
+
+	#pixel-dog {
+		position: fixed;
+		left: 0;
+		top: 0;
+		width: 64px;
+		height: 48px;
+		pointer-events: none;
+		z-index: 50;
+		transform: translate3d(-100px, -100px, 0);
+		transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+		will-change: transform;
+		opacity: 0;
+	}
+	#pixel-dog.is-ready {
+		opacity: 1;
+	}
+	#pixel-dog svg {
+		width: 100%;
+		height: 100%;
+		fill: var(--theme-primary);
+	}
+
+	#pixel-dog .dog-belly {
+		fill: var(--theme-secondary);
+		opacity: 0.55;
+	}
+	#pixel-dog .dog-nose {
+		fill: var(--theme-highlight);
+	}
+	#pixel-dog .dog-eye-closed {
+		display: none;
+	}
+	#pixel-dog .dog-munch {
+		display: none;
+		fill: var(--theme-secondary);
+	}
+	#pixel-dog .dog-zzz {
+		opacity: 0;
+		transition: opacity 0.3s ease;
+	}
+
+	#pixel-dog[data-facing="left"] svg {
+		transform: scaleX(-1);
+	}
+
+	/* --- Trotting --- */
+	#pixel-dog[data-state="trotting"] .dog-leg-back {
+		animation: dog-leg-back 0.32s steps(2, end) infinite;
+		transform-origin: 12px 18px;
+	}
+	#pixel-dog[data-state="trotting"] .dog-leg-front {
+		animation: dog-leg-front 0.32s steps(2, end) infinite;
+		transform-origin: 19px 18px;
+	}
+	#pixel-dog[data-state="trotting"] .dog-tail {
+		animation: dog-tail-wag 0.5s ease-in-out infinite;
+		transform-origin: 7px 10px;
+	}
+	#pixel-dog[data-state="trotting"] .dog-body,
+	#pixel-dog[data-state="trotting"] .dog-head {
+		animation: dog-bob 0.32s ease-in-out infinite;
+	}
+
+	/* --- Eating --- */
+	#pixel-dog[data-state="eating"] .dog-tail {
+		animation: dog-tail-wag 0.28s ease-in-out infinite;
+		transform-origin: 7px 10px;
+	}
+	#pixel-dog[data-state="eating"] .dog-head {
+		animation: dog-munch 0.22s ease-in-out infinite;
+		transform-origin: 22px 12px;
+	}
+	#pixel-dog[data-state="eating"] .dog-munch {
+		display: block;
+		animation: dog-munch-flash 0.22s steps(2, end) infinite;
+	}
+	#pixel-dog[data-state="eating"] .dog-eye-open {
+		opacity: 0.7;
+	}
+
+	/* --- Sitting --- */
+	#pixel-dog[data-state="sitting"] .dog-tail {
+		animation: dog-tail-slow-wag 1.6s ease-in-out infinite;
+		transform-origin: 7px 10px;
+	}
+	#pixel-dog[data-state="sitting"] .dog-eye-open {
+		animation: dog-blink 4s steps(1, end) infinite;
+	}
+
+	/* --- Sleeping --- */
+	#pixel-dog[data-state="sleeping"] .dog-eye-open {
+		display: none;
+	}
+	#pixel-dog[data-state="sleeping"] .dog-eye-closed {
+		display: block;
+	}
+	/* Tuck the legs under the body — they squash up toward where they meet the body. */
+	#pixel-dog[data-state="sleeping"] .dog-leg-back {
+		transform: scaleY(0.15);
+		transform-origin: 11px 16px;
+	}
+	#pixel-dog[data-state="sleeping"] .dog-leg-front {
+		transform: scaleY(0.15);
+		transform-origin: 19px 16px;
+	}
+	/* And the body settles down onto the folded legs while breathing slowly. */
+	#pixel-dog[data-state="sleeping"] .dog-body {
+		animation: dog-breathe-lying 2.4s ease-in-out infinite;
+		transform-origin: 14px 13px;
+	}
+	#pixel-dog[data-state="sleeping"] .dog-head {
+		animation: dog-breathe-lying 2.4s ease-in-out infinite;
+		transform-origin: 22px 9px;
+	}
+	#pixel-dog[data-state="sleeping"] .dog-tail {
+		transform: translateY(3px) rotate(-4deg);
+		transform-origin: 7px 10px;
+		animation: none;
+	}
+	#pixel-dog[data-state="sleeping"] .dog-zzz {
+		opacity: 1;
+		animation: dog-zzz-float 2.4s ease-in-out infinite;
+		transform-origin: 22px 4px;
+	}
+
+	@keyframes dog-leg-back {
+		0%, 100% { transform: translateY(0); }
+		50% { transform: translateY(-2px); }
+	}
+	@keyframes dog-leg-front {
+		0%, 100% { transform: translateY(-2px); }
+		50% { transform: translateY(0); }
+	}
+	@keyframes dog-tail-wag {
+		0%, 100% { transform: rotate(-12deg); }
+		50% { transform: rotate(20deg); }
+	}
+	@keyframes dog-tail-slow-wag {
+		0%, 100% { transform: rotate(-6deg); }
+		50% { transform: rotate(10deg); }
+	}
+	@keyframes dog-bob {
+		0%, 100% { transform: translateY(0); }
+		50% { transform: translateY(-0.6px); }
+	}
+	@keyframes dog-munch {
+		0%, 100% { transform: translateY(0); }
+		50% { transform: translateY(0.8px); }
+	}
+	@keyframes dog-munch-flash {
+		0%, 100% { opacity: 1; }
+		50% { opacity: 0; }
+	}
+	@keyframes dog-blink {
+		0%, 92%, 100% { opacity: 1; }
+		94%, 98% { opacity: 0; }
+	}
+	@keyframes dog-breathe {
+		0%, 100% { transform: scaleY(1); }
+		50% { transform: scaleY(1.04); }
+	}
+	/* Body shifts down a few pixels (legs are tucked, dog is lying down)
+	   then breathes gently on top of that. */
+	@keyframes dog-breathe-lying {
+		0%, 100% { transform: translateY(3px) scaleY(1); }
+		50% { transform: translateY(3px) scaleY(1.05); }
+	}
+	@keyframes dog-zzz-float {
+		0% { transform: translate(0, 0); opacity: 0; }
+		20% { opacity: 1; }
+		100% { transform: translate(2px, -3px); opacity: 0; }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		#pixel-dog,
+		#bone-cursor {
+			display: none;
+		}
+	}
+
+	@media (hover: none), (max-width: 640px) {
+		#pixel-dog,
+		#bone-cursor {
+			display: none;
+		}
+	}
+</style>
+
+<script is:inline>
+	(() => {
+		const dog = document.getElementById("pixel-dog");
+		const bone = document.getElementById("bone-cursor");
+		if (!dog || !bone) return;
+
+		// Respect reduced motion + touch devices
+		if (
+			(window.matchMedia &&
+				window.matchMedia("(prefers-reduced-motion: reduce)").matches) ||
+			(window.matchMedia &&
+				window.matchMedia("(hover: none)").matches) ||
+			window.innerWidth < 640
+		) {
+			return;
+		}
+
+		// Tunables
+		const DOG_W = 64;
+		const DOG_H = 48;
+		// Mouth tip x-position inside the 64-wide bounding box, per facing.
+		// SVG viewBox is 32 wide, mouth ~28 → 28/32 * 64 = 56 from left when facing right;
+		// when facing left the SVG flips, so mouth is at 64 - 56 = 8 from left.
+		const MOUTH_OFFSET_RIGHT = 56;
+		const MOUTH_OFFSET_LEFT = 8;
+		const FACING_FLIP_BUFFER = 20; // hysteresis: cursor must be this far past dog center to flip facing
+		const EAT_RADIUS = 38;       // dog starts eating when this close + cursor still
+		const TROT_SPEED = 0.16;
+		const SETTLE_SPEED = 0.12;
+		const MOVE_THRESHOLD = 1.6;  // px since last frame to count as "moving"
+		const MOVE_QUIET_MS = 90;    // ms of stillness before "stopped"
+		const SHRINK_RATE = 0.022;   // bone scale lost per frame while eating
+		const REGROW_RATE = 0.18;    // bone scale gained per frame on movement
+		const SLEEP_DELAY = 5000;
+
+		let cursorX = window.innerWidth / 2;
+		let cursorY = window.innerHeight / 2;
+		let lastCursorX = cursorX;
+		let lastCursorY = cursorY;
+		let lastMoveTs = 0;
+
+		let dogX = cursorX - MOUTH_OFFSET_RIGHT - 40; // start clearly to the left of cursor
+		let dogY = cursorY;
+
+		let state = "sitting"; // trotting | eating | sitting | sleeping
+		let facing = "right";
+		let boneScale = 1;
+		let boneVisible = false;
+		let sleepTimer = null;
+		let raf = null;
+
+		// Show + enable bone cursor
+		document.documentElement.classList.add("bone-cursor-on");
+		requestAnimationFrame(() => {
+			dog.classList.add("is-ready");
+			bone.classList.add("is-ready");
+		});
+
+		const setState = (next) => {
+			if (state === next) return;
+			state = next;
+			dog.dataset.state = next;
+		};
+		const setFacing = (next) => {
+			if (facing === next) return;
+			facing = next;
+			dog.dataset.facing = next;
+		};
+		const scheduleSleep = () => {
+			clearTimeout(sleepTimer);
+			sleepTimer = setTimeout(() => {
+				if (state === "sitting") setState("sleeping");
+			}, SLEEP_DELAY);
+		};
+
+		const onMove = (e) => {
+			cursorX = e.clientX;
+			cursorY = e.clientY;
+			lastMoveTs = performance.now();
+			if (state === "sleeping") setState("sitting");
+			scheduleSleep();
+		};
+		const onLeave = () => {
+			boneVisible = false;
+			bone.classList.add("is-eaten");
+		};
+		const onEnter = () => {
+			boneVisible = true;
+			boneScale = 1;
+			bone.classList.remove("is-eaten");
+		};
+
+		window.addEventListener("mousemove", onMove, { passive: true });
+		document.addEventListener("mouseleave", onLeave);
+		document.addEventListener("mouseenter", onEnter);
+		boneVisible = true;
+
+		const tick = () => {
+			const now = performance.now();
+			const cursorDelta = Math.hypot(
+				cursorX - lastCursorX,
+				cursorY - lastCursorY
+			);
+			// Treat the bone as "always moving" while a modal is open, so the
+			// dog (now hidden behind the backdrop) doesn't quietly eat the
+			// cursor while the user is browsing photos.
+			const modalOpen = document.documentElement.classList.contains(
+				"photo-modal-open"
+			);
+			const cursorMoving =
+				modalOpen ||
+				(cursorDelta > MOVE_THRESHOLD && now - lastMoveTs < MOVE_QUIET_MS);
+
+			lastCursorX = cursorX;
+			lastCursorY = cursorY;
+
+			// Bone respawns whenever the cursor is moving.
+			if (cursorMoving && boneVisible) {
+				if (boneScale < 1) {
+					boneScale = Math.min(1, boneScale + REGROW_RATE);
+					bone.classList.remove("is-eaten");
+				}
+				// Only wake the dog if the modal isn't open — otherwise it
+				// naps in place while the user browses photos.
+				if (
+					!modalOpen &&
+					(state === "sitting" || state === "sleeping")
+				) {
+					setState("trotting");
+				}
+			}
+
+			// Modal short-circuit: dog stays asleep wherever it was, only the
+			// bone cursor keeps tracking the mouse.
+			if (modalOpen) {
+				if (state !== "sleeping") setState("sleeping");
+				if (boneVisible) {
+					const bx = cursorX - 14;
+					const by = cursorY - 6;
+					bone.style.transform = `translate3d(${bx}px, ${by}px, 0) scale(${boneScale})`;
+					if (boneScale > 0.02) bone.classList.remove("is-eaten");
+				}
+				raf = requestAnimationFrame(tick);
+				return;
+			}
+
+			// Update facing first, with hysteresis so the dog doesn't flip-flop
+			// while standing right beside the cursor.
+			const dogCenterX = dogX + DOG_W / 2;
+			if (cursorX > dogCenterX + FACING_FLIP_BUFFER) setFacing("right");
+			else if (cursorX < dogCenterX - FACING_FLIP_BUFFER) setFacing("left");
+
+			// Place the dog so its MOUTH lands at the cursor (= bone), regardless of
+			// which way it's facing. The SVG mirrors when facing left, which moves
+			// the mouth from the right edge of the box to the left edge.
+			const mouthOffsetX =
+				facing === "right" ? MOUTH_OFFSET_RIGHT : MOUTH_OFFSET_LEFT;
+			const targetX = cursorX - mouthOffsetX;
+			const targetY = cursorY - DOG_H / 2 + 4;
+
+			const dx = targetX - dogX;
+			const dy = targetY - dogY;
+			const dist = Math.hypot(dx, dy);
+			const cursorDist = Math.hypot(
+				cursorX - dogCenterX,
+				cursorY - (dogY + DOG_H / 2)
+			);
+
+			if (state === "eating") {
+				// Cursor moved away or back to moving → stop eating, chase again
+				if (cursorMoving || cursorDist > EAT_RADIUS + 14) {
+					setState("trotting");
+				} else {
+					// Continue eating: shrink the bone
+					if (boneVisible && boneScale > 0) {
+						boneScale = Math.max(0, boneScale - SHRINK_RATE);
+						if (boneScale <= 0.02) {
+							boneScale = 0;
+							bone.classList.add("is-eaten");
+							setState("sitting");
+						}
+					} else {
+						setState("sitting");
+					}
+				}
+			} else if (state === "trotting") {
+				// Move toward target
+				dogX += dx * TROT_SPEED;
+				dogY += dy * TROT_SPEED;
+				// Reach cursor + cursor is still + bone has something to eat → eat
+				if (
+					!cursorMoving &&
+					cursorDist <= EAT_RADIUS &&
+					boneVisible &&
+					boneScale > 0.05
+				) {
+					setState("eating");
+				} else if (dist < 2 && !cursorMoving) {
+					setState("sitting");
+				}
+			} else if (state === "sitting" || state === "sleeping") {
+				// Settle gently if cursor moved away while sitting
+				dogX += dx * SETTLE_SPEED * 0.4;
+				dogY += dy * SETTLE_SPEED * 0.4;
+			}
+
+			// Clamp to viewport
+			dogX = Math.max(0, Math.min(window.innerWidth - DOG_W, dogX));
+			dogY = Math.max(0, Math.min(window.innerHeight - DOG_H, dogY));
+
+			dog.style.transform = `translate3d(${dogX}px, ${dogY}px, 0)`;
+
+			// Bone follows cursor exactly, with current scale
+			if (boneVisible) {
+				const bx = cursorX - 14; // half of bone width 28
+				const by = cursorY - 6;  // half of bone height 12
+				bone.style.transform = `translate3d(${bx}px, ${by}px, 0) scale(${boneScale})`;
+				if (boneScale > 0.02) bone.classList.remove("is-eaten");
+			}
+
+			raf = requestAnimationFrame(tick);
+		};
+
+		raf = requestAnimationFrame(tick);
+		scheduleSleep();
+
+		window.addEventListener("beforeunload", () => {
+			if (raf) cancelAnimationFrame(raf);
+			clearTimeout(sleepTimer);
+			document.documentElement.classList.remove("bone-cursor-on");
+		});
+	})();
+</script>

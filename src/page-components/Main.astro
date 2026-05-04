@@ -1,55 +1,99 @@
 ---
-import { Icon, Section, ThemeSwitch } from "@components";
+import { Doodle, Icon, Section, ThemeSwitch } from "@components";
 import { about, experience, link, technology } from "@constants";
 ---
 
-<!-- MARK: Hero/Main -->
-<Section id="main-section">
-	<header id="intro" itemscope itemtype="https://schema.org/Person">
-		<h1 class="font-medium primary" itemprop="name">Shubham Jain</h1>
-		<p class="secondary" itemprop="jobTitle">Software Developer</p>
-		<meta itemprop="url" content="https://shubhm.in" />
-	</header>
-</Section>
-
-<!-- MARK: About -->
+<!-- MARK: About (now leads the page; first paragraph acts as h1) -->
 <Section id="about-section">
 	<div
 		class="flex flex-col gap-4"
 		itemscope
 		itemtype="https://schema.org/Person"
 	>
+		<meta itemprop="name" content="Shubham Jain" />
+		<meta itemprop="jobTitle" content="Software Developer" />
+		<meta itemprop="url" content="https://shubhm.in" />
 		{
-			about.map(({ text, className }, index) => (
-				<p
-					class={className || "secondary"}
-					itemprop={index === 0 ? "description" : undefined}
-				>
-					{text}
-				</p>
-			))
+			about.map((item, index) => {
+				const { text, className, link } = item;
+				const tag = index === 0 ? "h1" : "p";
+				const cls =
+					index === 0
+						? `hero-greeting ${className || "primary"}`
+						: className || "secondary";
+
+				// Split out the link substring (if any) so we can render the
+				// matching span as a button without losing the text either side.
+				let parts: Array<
+					{ kind: "text"; value: string } | { kind: "link"; value: string; action: string }
+				> = [{ kind: "text", value: text }];
+				if (link && text.includes(link.match)) {
+					const i = text.indexOf(link.match);
+					parts = [
+						{ kind: "text", value: text.slice(0, i) },
+						{
+							kind: "link",
+							value: link.match,
+							action: link.action,
+						},
+						{ kind: "text", value: text.slice(i + link.match.length) },
+					];
+				}
+
+				const inner = parts.map((p) =>
+					p.kind === "text" ? (
+						p.value
+					) : (
+						<button
+							type="button"
+							class="about-link"
+							data-photos-trigger={p.action === "open-photos" ? "" : undefined}
+						>
+							{p.value}
+						</button>
+					)
+				);
+
+				return tag === "h1" ? (
+					<h1 class={cls} itemprop="description">
+						{inner}
+					</h1>
+				) : (
+					<p class={cls}>{inner}</p>
+				);
+			})
 		}
 	</div>
 </Section>
 
 <!-- MARK: Experience -->
-<Section id="experience-section" title="Work Experience">
+<Section
+	id="experience-section"
+	title="places that paid me to make things"
+	icon="briefcase"
+>
 	<div
 		class="flex flex-col gap-4"
 		itemscope
 		itemtype="https://schema.org/Person"
 	>
 		{
-			experience.map(({ company, role, year }) => (
+			experience.map(({ company, role, year, note }, index) => (
 				<div
-					class="flex flex-wrap justify-between items-start gap-2"
+					class="exp-entry flex flex-wrap justify-between items-start gap-2"
 					itemscope
 					itemprop="worksFor"
 					itemtype="https://schema.org/WorkRole"
 				>
-					<div class="flex flex-col min-w-0 flex-1">
-						<div class="font-medium primary" itemprop="roleName">
-							{role}
+					<div class="flex flex-col min-w-0 flex-1 relative">
+						<div class="font-medium primary flex items-center gap-2" itemprop="roleName">
+							<span>{role}</span>
+							{index === 0 && (
+								<span class="this-one" aria-hidden="true">
+									<Doodle type="arrow" />
+									<span class="this-one-label">this one!</span>
+								</span>
+							)}
 						</div>
 						<div
 							class="italic secondary"
@@ -59,6 +103,9 @@ import { about, experience, link, technology } from "@constants";
 						>
 							<span itemprop="name">{company}</span>
 						</div>
+						{note && (
+							<span class="exp-note">— {note}</span>
+						)}
 					</div>
 					<time
 						class="secondary text-xs sm:text-sm shrink-0"
@@ -73,23 +120,28 @@ import { about, experience, link, technology } from "@constants";
 </Section>
 
 <!-- MARK: Technology -->
-<Section id="technology-section" title="Technical Skills">
+<Section
+	id="technology-section"
+	title="stuff i've gotten my hands dirty with"
+	icon="wrench"
+>
 	<div
-		class="grid gap-6"
+		class="grid gap-6 tech-grid"
 		style="grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));"
 		itemscope
 		itemtype="https://schema.org/Person"
 	>
 		{
-			technology.map(({ name, icon }) => (
+			technology.map(({ name, icon }, idx) => (
 				<div
-					class="flex flex-col items-center gap-2"
+					class="tech-cell flex flex-col items-center gap-2"
 					aria-label={`${name} technology`}
 					itemprop="knowsAbout"
 					itemscope
 					itemtype="https://schema.org/Thing"
+					style={`--tilt:${(idx % 5) - 2}deg`}
 				>
-					<div class="w-14 h-14 flex items-center justify-center border border-secondary rounded-lg p-4">
+					<div class="tech-tile w-14 h-14 flex items-center justify-center border border-secondary rounded-lg p-4">
 						<Icon icon={icon} />
 					</div>
 					<span
@@ -105,12 +157,35 @@ import { about, experience, link, technology } from "@constants";
 </Section>
 
 <!-- MARK: Colophon -->
-<Section id="colophon-section" title="Colophon">
+<Section id="colophon-section" title="the fine print" icon="asterisk">
 	<div class="flex flex-col items-start sm:flex-row justify-between gap-4">
 		<div class="flex flex-col gap-3">
 			<p class="max-w-sm secondary">
-				Designed and written with care. Inspired by simplicity, crafted
-				for clarity.
+				built with care, too much coffee, and wondering what species
+				this <span class="inline-dog" aria-hidden="true">
+					<svg
+						viewBox="0 0 32 24"
+						shape-rendering="crispEdges"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<g fill="currentColor">
+							<rect x="4" y="9" width="2" height="2" />
+							<rect x="5" y="7" width="2" height="2" />
+							<rect x="6" y="9" width="2" height="2" />
+							<rect x="6" y="10" width="16" height="6" />
+							<rect x="6" y="9" width="14" height="1" />
+							<rect x="8" y="16" width="2" height="4" />
+							<rect x="12" y="16" width="2" height="4" />
+							<rect x="16" y="16" width="2" height="4" />
+							<rect x="20" y="16" width="2" height="4" />
+							<rect x="19" y="6" width="7" height="7" />
+							<rect x="19" y="4" width="3" height="3" />
+							<rect x="25" y="10" width="3" height="3" />
+							<rect x="23" y="8" width="1" height="1" fill="var(--theme-background)" />
+						</g>
+						<rect x="27" y="10" width="1" height="1" fill="var(--theme-highlight)" />
+					</svg>
+				</span> damn dog is.
 			</p>
 			<ThemeSwitch />
 		</div>
@@ -133,3 +208,135 @@ import { about, experience, link, technology } from "@constants";
 		</div>
 	</div>
 </Section>
+
+<style>
+	/* --- Greeting (acts as h1) --- */
+	.hero-greeting {
+		font-weight: 500;
+		font-size: 1rem; /* match existing primary copy size */
+	}
+
+	/* --- Inline button styled like a wavy underlined link in the prose --- */
+	.about-link {
+		appearance: none;
+		background: transparent;
+		border: none;
+		padding: 0;
+		font: inherit;
+		color: inherit;
+		cursor: pointer;
+		text-decoration: underline wavy
+			color-mix(in srgb, var(--theme-highlight) 70%, transparent);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 4px;
+		transition: color 0.18s ease, text-decoration-color 0.18s ease;
+	}
+	.about-link:hover,
+	.about-link:focus-visible {
+		color: var(--theme-primary);
+		text-decoration-color: var(--theme-highlight);
+		outline: none;
+	}
+
+	/* --- Inline static dog (touch-only) ---
+	   On hover-capable devices the live cursor-following dog already exists,
+	   so we hide this inline copy. On touch, this is the only dog the user sees,
+	   so the joke about its species still lands. */
+	.inline-dog {
+		display: inline-block;
+		width: 1.8em;
+		height: 1.35em;
+		margin: 0 0.2em;
+		vertical-align: -0.4em;
+		color: var(--theme-primary);
+	}
+	.inline-dog svg {
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.inline-dog {
+			display: none;
+		}
+	}
+
+	/* --- "this one!" arrow on current role --- */
+	.this-one {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		gap: 2px;
+		color: var(--theme-secondary);
+		font-style: italic;
+		font-size: 11px;
+		opacity: 0;
+		transform: translateY(-4px);
+		animation: fadeInArrow 0.6s ease 0.4s forwards;
+	}
+	.this-one :global(.doodle-arrow) {
+		width: 1.6em;
+		height: 0.9em;
+		transform: rotate(-15deg);
+	}
+	.this-one-label {
+		font-family: ui-monospace, monospace;
+	}
+	@keyframes fadeInArrow {
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	/* --- Experience entry hover --- */
+	.exp-entry {
+		padding: 6px 8px;
+		margin: -6px -8px;
+		border-radius: 8px;
+		transition:
+			background-color 0.2s ease,
+			transform 0.2s ease;
+	}
+	.exp-entry:hover {
+		background-color: color-mix(in srgb, var(--theme-highlight) 8%, transparent);
+		transform: translateX(2px);
+	}
+	.exp-note {
+		display: block;
+		margin-top: 2px;
+		font-size: 11px;
+		color: var(--theme-secondary);
+		opacity: 0.75;
+		font-style: italic;
+	}
+
+	/* --- Tech grid: sticker-sheet vibes --- */
+	.tech-cell {
+		transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+	.tech-tile {
+		transition:
+			transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+			border-color 0.2s ease,
+			background-color 0.2s ease,
+			box-shadow 0.25s ease;
+		transform: rotate(var(--tilt, 0deg));
+	}
+	.tech-cell:hover .tech-tile {
+		transform: rotate(0deg) scale(1.08) translateY(-2px);
+		border-color: var(--theme-highlight);
+		box-shadow: 0 4px 14px -6px color-mix(in srgb, var(--theme-highlight) 60%, transparent);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.this-one,
+		.exp-entry,
+		.tech-tile,
+		.tech-cell:hover .tech-tile {
+			animation: none !important;
+			transition: none !important;
+			transform: none !important;
+		}
+	}
+</style>
