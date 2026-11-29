@@ -4,6 +4,27 @@ type Technology = {
 };
 
 const technology: Technology[] = [
+	// AI & Cloud
+	{
+		name: "python",
+		icon: "python-plain",
+	},
+	{
+		name: "vertex ai",
+		icon: "googlecloud-plain",
+	},
+	{
+		name: "google cloud",
+		icon: "googlecloud-plain",
+	},
+	{
+		name: "bigquery",
+		icon: "googlecloud-plain",
+	},
+	{
+		name: "pytest",
+		icon: "pytest-plain",
+	},
 	// Frontend Technologies
 	{
 		name: "react.js",
@@ -57,10 +78,6 @@ const technology: Technology[] = [
 	{
 		name: "graphql",
 		icon: "graphql-plain",
-	},
-	{
-		name: "python",
-		icon: "python-plain",
 	},
 	{
 		name: "nginx",

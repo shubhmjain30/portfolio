@@ -7,10 +7,16 @@ type Experience = {
 
 const experience: Experience[] = [
 	{
+		company: "cloudsufi",
+		role: "ai engineer",
+		year: "sept 2026 — now",
+		note: "current home — teaching machines to grade other machines",
+	},
+	{
 		company: "eko india financial services",
 		role: "software developer",
-		year: "july 2023 — now",
-		note: "current home — building things that move money",
+		year: "july 2023 — sept 2026",
+		note: "built things that move money",
 	},
 	{
 		company: "aligntogether solutions",
