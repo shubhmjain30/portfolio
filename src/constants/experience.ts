@@ -14,13 +14,13 @@ const experience: Experience[] = [
 	},
 	{
 		company: "eko india financial services",
-		role: "software developer",
+		role: "senior software engineer",
 		year: "july 2023 — sept 2026",
 		note: "built things that move money",
 	},
 	{
 		company: "aligntogether solutions",
-		role: "software developer",
+		role: "software engineer",
 		year: "july 2022 — july 2023",
 		note: "shipped a lot, learned more",
 	},
