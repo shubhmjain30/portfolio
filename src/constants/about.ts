@@ -15,10 +15,10 @@ const about: AboutItem[] = [
 		className: "font-medium primary",
 	},
 	{
-		text: "currently at eko, probably chasing a bug that only shows up on tuesdays. i started out on little college projects, slid into saas, then financial services, and somewhere along the way picked up a habit of mentoring folks and poking at generative ai.",
+		text: "currently an ai engineer, building the systems that check whether ai agents are actually right — llm judges, evaluation pipelines, and statistics that catch quality drifting before users do. i started out on little college projects, slid into saas, then financial services, and still build across the full stack — react, typescript, node — when a product needs it.",
 	},
 	{
-		text: "every day is a new ai day around here. a few years ago i'd spend twenty minutes googling why a div wouldn't center — now i just ask an llm and spend the saved time arguing with it about whether its answer is actually right. half my job is engineering, half is prompt-whispering, the rest is taste.",
+		text: "every day is a new ai day around here. a few years ago i'd spend twenty minutes googling why a div wouldn't center — now i just ask an llm and spend the saved time arguing with it about whether its answer is actually right. turns out that argument is now my actual job — half engineering, half statistics, the rest is taste.",
 	},
 	{
 		text: "i love the tiny details no one notices — easing curves, the exact gray of a border, the satisfying click of a good interaction. mildly obsessed with how things feel.",
